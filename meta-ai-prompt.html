@@ -1,0 +1,848 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Easywurld | Meta AI Knowledge Base &amp; Copy-Paste Hub</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Lora:ital,wght@0,400;0,700;1,400&display=swap');
+
+        :root {
+            --beige: #fbe7c5;
+            --green: #144d3c;
+            --green-dark: #0d362a;
+            --white: #ffffff;
+            --black: #111111;
+            --border: rgba(20, 77, 60, 0.16);
+        }
+
+        * { box-sizing: border-box; }
+
+        body {
+            margin: 0;
+            background: var(--beige);
+            color: var(--green);
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.65;
+        }
+
+        h1, h2, h3, .logo {
+            font-family: 'Lora', serif;
+            font-weight: 700;
+        }
+
+        nav {
+            padding: 22px 8%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 12px;
+            background: var(--white);
+            border-bottom: 1px solid var(--border);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+
+        .logo {
+            font-size: 1.35rem;
+            letter-spacing: 2px;
+            text-decoration: none;
+            color: var(--green);
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 18px;
+            flex-wrap: wrap;
+            font-size: 0.8rem;
+            letter-spacing: 1.5px;
+            text-transform: uppercase;
+        }
+
+        .nav-links a {
+            color: var(--green);
+            text-decoration: none;
+            font-weight: 600;
+        }
+
+        .nav-links a:hover {
+            text-decoration: underline;
+        }
+
+        .hero {
+            background: var(--white);
+            padding: 72px 8% 60px;
+            text-align: center;
+            border-bottom: 1px solid var(--border);
+        }
+
+        .eyebrow {
+            letter-spacing: 6px;
+            font-size: 0.78rem;
+            text-transform: uppercase;
+            margin: 0 0 14px;
+            font-weight: 700;
+        }
+
+        .hero h1 {
+            font-size: clamp(2.1rem, 5vw, 3.6rem);
+            margin: 0 0 16px;
+            line-height: 1.15;
+        }
+
+        .hero p.lead {
+            max-width: 720px;
+            margin: 0 auto 28px;
+            color: var(--black);
+            opacity: 0.82;
+            font-size: 1.05rem;
+        }
+
+        .hero-actions {
+            display: flex;
+            justify-content: center;
+            gap: 14px;
+            flex-wrap: wrap;
+        }
+
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            padding: 14px 26px;
+            background: var(--green);
+            color: var(--beige);
+            border: 1px solid var(--green);
+            font-weight: 700;
+            font-size: 0.92rem;
+            letter-spacing: 0.5px;
+            cursor: pointer;
+            text-decoration: none;
+            transition: background 0.2s, transform 0.15s;
+        }
+
+        .btn:hover {
+            background: var(--green-dark);
+            transform: translateY(-1px);
+        }
+
+        .btn-outline {
+            background: transparent;
+            color: var(--green);
+        }
+
+        .btn-outline:hover {
+            background: var(--green);
+            color: var(--beige);
+        }
+
+        .btn.copied {
+            background: #0b6e4f;
+            border-color: #0b6e4f;
+            color: #ffffff;
+        }
+
+        main {
+            max-width: 1120px;
+            margin: 0 auto;
+            padding: 48px 6% 80px;
+        }
+
+        section {
+            margin-bottom: 48px;
+        }
+
+        .section-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-end;
+            flex-wrap: wrap;
+            gap: 12px;
+            margin-bottom: 18px;
+        }
+
+        .section-header h2 {
+            margin: 0;
+            font-size: 1.9rem;
+        }
+
+        .badge {
+            display: inline-block;
+            padding: 4px 10px;
+            font-size: 0.75rem;
+            font-weight: 700;
+            letter-spacing: 0.5px;
+            background: rgba(20, 77, 60, 0.1);
+            color: var(--green);
+            border-radius: 3px;
+        }
+
+        .prompt-card {
+            background: var(--white);
+            border: 1px solid var(--border);
+            padding: 24px;
+            margin-bottom: 22px;
+        }
+
+        .prompt-card-top {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 12px;
+            margin-bottom: 14px;
+        }
+
+        .prompt-card-top h3 {
+            margin: 0;
+            font-size: 1.25rem;
+        }
+
+        .prompt-meta {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            flex-wrap: wrap;
+        }
+
+        pre.prompt-box {
+            margin: 0;
+            padding: 18px;
+            background: #f9f7f2;
+            border: 1px solid var(--border);
+            color: #1b2420;
+            font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+            font-size: 0.84rem;
+            line-height: 1.55;
+            white-space: pre-wrap;
+            word-break: break-word;
+            max-height: 360px;
+            overflow-y: auto;
+        }
+
+        .parts-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+            gap: 20px;
+        }
+
+        .summary-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+            gap: 18px;
+        }
+
+        .info-card {
+            background: var(--white);
+            border: 1px solid var(--border);
+            padding: 24px;
+        }
+
+        .info-card h3 {
+            margin-top: 0;
+            margin-bottom: 10px;
+            font-size: 1.2rem;
+        }
+
+        .info-card p, .info-card li {
+            color: #222;
+            font-size: 0.93rem;
+        }
+
+        .swatch-row {
+            display: flex;
+            gap: 10px;
+            flex-wrap: wrap;
+            margin-top: 12px;
+        }
+
+        .swatch {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            padding: 6px 10px;
+            background: #f9f7f2;
+            border: 1px solid var(--border);
+            font-size: 0.8rem;
+            font-family: monospace;
+        }
+
+        .swatch-dot {
+            width: 16px;
+            height: 16px;
+            border-radius: 2px;
+            border: 1px solid rgba(0,0,0,0.2);
+        }
+
+        .portfolio-dark {
+            background: var(--green);
+            color: var(--beige);
+            padding: 36px;
+        }
+
+        .portfolio-dark h2, .portfolio-dark h3 {
+            color: var(--beige);
+        }
+
+        .demo-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+            gap: 14px;
+            margin-top: 18px;
+        }
+
+        .demo-item {
+            border: 1px solid rgba(251, 231, 197, 0.3);
+            padding: 16px;
+            color: var(--beige);
+            text-decoration: none;
+            display: block;
+            transition: border-color 0.2s, background 0.2s;
+        }
+
+        .demo-item:hover {
+            border-color: var(--beige);
+            background: rgba(255, 255, 255, 0.06);
+        }
+
+        .demo-item strong {
+            display: block;
+            font-family: 'Lora', serif;
+            font-size: 1.05rem;
+            margin-bottom: 4px;
+        }
+
+        .demo-item span {
+            font-size: 0.85rem;
+            opacity: 0.88;
+        }
+
+        footer {
+            padding: 36px 8%;
+            text-align: center;
+            border-top: 1px solid var(--border);
+            background: var(--white);
+            font-size: 0.9rem;
+        }
+    </style>
+</head>
+<body>
+
+    <nav>
+        <a href="Easywurld_Main/index.html" class="logo">EASYWURLD</a>
+        <div class="nav-links">
+            <a href="#master">Master Prompt</a>
+            <a href="#parts">4-Part Prompts</a>
+            <a href="#ecosystem">Ecosystem Map</a>
+            <a href="META_AI_KNOWLEDGE_BASE.md">Markdown File</a>
+            <a href="https://wa.me/2349050690837">WhatsApp</a>
+        </div>
+    </nav>
+
+    <header class="hero">
+        <p class="eyebrow">SIMPLIFY. OPTIMIZE. GROW.</p>
+        <h1>Easywurld Meta AI Knowledge Base</h1>
+        <p class="lead">
+            Every inch of Easywurld Digital Agency—our flagship website, 7 industry portfolio demos, Python lead-hunting scripts, FAQs, and brand rules—formatted for instant copy-and-paste into Meta AI.
+        </p>
+        <div class="hero-actions">
+            <button type="button" class="btn" onclick="copyFromId('master-prompt', this)">Copy Full Master Prompt</button>
+            <a href="#parts" class="btn btn-outline">Use 4-Part Prompts (For Length Limits)</a>
+        </div>
+    </header>
+
+    <main>
+        <section id="master">
+            <div class="section-header">
+                <div>
+                    <h2>Option A: Full Master Prompt</h2>
+                    <p style="margin:4px 0 0; color:#222;">Paste this entire block into a new Meta AI chat to teach it everything at once.</p>
+                </div>
+                <span class="badge" id="master-count"></span>
+            </div>
+
+            <div class="prompt-card">
+                <div class="prompt-card-top">
+                    <h3>Complete Easywurld Training Prompt</h3>
+                    <div class="prompt-meta">
+                        <button type="button" class="btn" onclick="copyFromId('master-prompt', this)">Copy Master Prompt</button>
+                    </div>
+                </div>
+                <pre class="prompt-box" id="master-prompt">I am going to teach you everything about my digital agency, Easywurld ("Easywurld Digital Agency"). Read and memorize every detail below—including our brand identity, flagship website structure, services, portfolio demo ecosystem, internal automation/lead-hunting scripts, FAQs, and communication rules. When you finish reading, confirm with: "I have learned everything about Easywurld. Ask me anything or tell me what you'd like me to write, answer, or build for Easywurld."
+
+============================================================
+1. BRAND IDENTITY &amp; CORE OVERVIEW
+============================================================
+- Brand Name: Easywurld / Easywurld Digital Agency (stylized as EASYWURLD)
+- Tagline / Mantra: "Simplify. Optimize. Grow." (displayed on site as: SIMPLIFY. OPTIMIZE. GROW.)
+- Positioning Statement: "Creative Performance Architecture."
+- Core Value Proposition: "Expert-level digital marketing, institutional report writing, and high-conversion sales funnels curated for the elite."
+- Brand Era / Copyright: "© 2026 Easywurld Digital Agency. Built for Performance."
+- Primary Contact &amp; Conversion Channel: WhatsApp &amp; Direct Phone
+  - Phone / WhatsApp Number: +234 905 069 0837 (local format: 0905 069 0837)
+  - Direct WhatsApp Link: https://wa.me/2349050690837
+  - Direct Tel Link: tel:+2349050690837
+- Primary Market &amp; Base Context: Rooted in Lagos, Nigeria (+234 phone/WhatsApp, Lagos real estate/legal/hospitality focus) with international capability (serving Nigeria and beyond, including global markets such as New York in outbound prospecting).
+- GitHub Repository: https://github.com/easypessy/Easywurld
+- GitHub Pages Base URL: https://easypessy.github.io/Easywurld/
+- Main Website File Path: Easywurld_Main/index.html (GitHub Pages path: https://easypessy.github.io/Easywurld/Easywurld_Main/)
+
+============================================================
+2. FLAGSHIP WEBSITE ARCHITECTURE (Easywurld_Main/index.html)
+============================================================
+Every section and detail of the flagship website:
+- Page Title: "Easywurld | Simplify. Optimize. Grow."
+- Visual &amp; Design System:
+  - Color Palette:
+    - Warm Beige (--beige): #fbe7c5 (used as primary page background and text color inside the dark green portfolio section)
+    - Deep Forest Green (--green): #144d3c (used for headings, body text, nav links, CTA button background, hover border accents, and the Portfolio Hub background)
+    - Pure White (--white): #ffffff (used for the navigation bar, hero background, and service cards)
+    - Black (--black): #000000 (used at 0.8 opacity for hero paragraph copy)
+  - Typography:
+    - Display / Headings (h1, h2, h3, .logo): 'Lora', serif (Google Fonts, weights 400 regular, 400 italic, 700 bold)
+    - Body Copy: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif (intended as Canva Sans fallback)
+  - Layout &amp; Sections (top to bottom):
+    1. Navigation Bar (&lt;nav&gt;):
+       - White background with subtle green-tinted bottom border (rgba(20, 77, 60, 0.1)), 30px 10% padding.
+       - Left: "EASYWURLD" logo in Lora serif, 1.5rem, 2px letter-spacing.
+       - Right: Two uppercase anchor links: "SERVICES" (#services) and "PORTFOLIO" (#portfolio).
+    2. Hero Section (&lt;header class="hero"&gt;):
+       - Centered layout, 150px 10% padding, white background.
+       - Eyebrow text: "SIMPLIFY. OPTIMIZE. GROW." (green, 8px letter-spacing).
+       - H1 Headline (4.5rem): "Creative Performance Architecture."
+       - Subheadline (max-width 700px): "Expert-level digital marketing, institutional report writing, and high-conversion sales funnels curated for the elite."
+       - Primary CTA Button (.btn): "Start Your Growth" -&gt; opens WhatsApp at https://wa.me/2349050690837 (green background, beige text).
+    3. Services Grid (&lt;section id="services" class="services-grid"&gt;):
+       - Responsive CSS grid (auto-fit, min 300px columns, 20px gap, 100px 10% padding) on warm beige background.
+       - 4 white service cards with subtle borders that lift (-5px) and highlight green on hover:
+         a) Marketing &amp; SMM: "Data-driven strategy, content calendars, and faceless brand growth."
+         b) Report Writing: "Academic precision meets business strategy. From PRDs to Investor Reports."
+         c) Presentations: "High-impact slide decks and executive pitch narratives."
+         d) Automation: "Intelligent sales funnels and digital marketing workflow optimization."
+    4. Portfolio Hub (&lt;section id="portfolio" class="portfolio-section"&gt;):
+       - Deep green (#144d3c) background with warm beige (#fbe7c5) text, 100px 10% padding.
+       - Heading (3rem): "The Portfolio Hub"
+       - Subtitle: "Explore our industry-specific digital ecosystems."
+       - 2-column link grid (.portfolio-links) with uppercase tracked cards:
+         - "Luxury Real Estate Demo" -&gt; /Easywurld/Veritasi_Homes/index.html
+         - "Energy &amp; Infrastructure Demo" -&gt; /Easywurld/Sahara_Group/index.html
+         - "Boutique Property Demo" -&gt; /Easywurld/Suave_Properties/index.html
+         - "Logistics &amp; Aviation Demo" -&gt; /Easywurld/Air_Peace/index.html (Note: linked on the flagship site as an upcoming/referenced ecosystem; its folder is not yet created in the repository.)
+    5. Footer (&lt;footer&gt;):
+       - Centered, 50px 10% padding: "© 2026 Easywurld Digital Agency. Built for Performance."
+
+============================================================
+3. CORE SERVICES BREAKDOWN
+============================================================
+1. Marketing &amp; SMM (Social Media Marketing):
+   - Data-driven digital marketing strategy
+   - Structured content calendars
+   - Faceless brand growth systems (building authority and engagement without requiring a founder on camera)
+2. Report Writing:
+   - Combines academic-grade research rigor and precision with actionable business strategy
+   - Deliverables include PRDs (Product Requirements Documents), Investor Reports, institutional briefs, and strategic documentation
+3. Presentations:
+   - High-impact slide decks
+   - Executive pitch narratives designed for stakeholders, investors, and enterprise clients
+4. Automation:
+   - Intelligent, high-conversion sales funnels
+   - Digital marketing workflow optimization and automated WhatsApp/lead capture journeys
+5. Industry-Specific Web Design &amp; Digital Architecture (demonstrated by Portfolio Ecosystem):
+   - Bespoke landing pages, corporate portals, mobile-first upgrades for businesses with outdated or missing sites, and luxury brand digital headquarters integrated directly with WhatsApp lead conversion.
+
+============================================================
+4. COMPLETE PORTFOLIO DEMO ECOSYSTEM (ALL 7 REPO PORTALS)
+============================================================
+Important accuracy rule: The 7 brand portals in the Easywurld repository are demonstration/prototype digital ecosystems showcasing Easywurld's 2026 web architecture across elite industries. Never claim these demos are official live corporate websites of those companies unless Easywurld explicitly confirms an active client engagement.
+
+1) Veritasi_Homes (Veritasi_Homes/index.html)
+   - Industry: Luxury Real Estate ("Refining the Lagos Skyline")
+   - Nav Brand Mark: "EASYWURLD / LUXE"
+   - Design Style: Dark obsidian (#050505) + Gold (#c5a059), Playfair Display + Inter, fixed parallax architectural hero image.
+   - Highlights: "Smart Penthouses &amp; Urban Estates" — 2026 developments featuring AI-driven climate control and high-security biometric access.
+   - CTAs: "Discover Portfolio", "Request Prospectus", "Inquire" -&gt; WhatsApp (https://wa.me/2349050690837).
+   - Footer signature: "Architected by Easywurld Digital Agency // 0905 069 0837".
+
+2) Sahara_Group (Sahara_Group/index.html, about.html, services.html, contact.html, style.css)
+   - Industry: Energy &amp; Infrastructure (4-page full mini-site: Home, Services, About, Contact)
+   - Design Style: Dark enterprise (#0a0a0a, nav #111) + Neon Emerald (#00ff88), modern corporate skyscraper hero.
+   - Key Copy: "Leading the future of Energy &amp; Infrastructure through 2026 digital innovation." Positions the brand as setting "new digital benchmarks in Nigeria and beyond" in partnership with Easywurld.
+   - Showcased Enterprise Services: Strategic Energy &amp; Infrastructure Consulting; Automated Infrastructure Management; Global Distribution &amp; Logistics.
+   - Contact Page: Direct phone (0905 069 0837) and WhatsApp ("Message Architect").
+
+3) Suave_Properties (Suave_Properties/index.html, about.html, services.html)
+   - Industry: Boutique Property &amp; Estate Architecture (3-page site: Home, About, Services)
+   - Nav Brand Mark: "EASYWURLD"
+   - Design Style: Dark luxury (#050505) + Gold (#c5a059), Playfair Display + Inter, fixed architectural hero.
+   - Key Copy: "ESTATE ARCHITECTURE" — "We don't just sell property; we architect legacies."
+   - Showcased Services: Luxury Property Brokerage; Asset Management &amp; Maintenance; Investment Portfolio Strategy.
+
+4) Aluko_Oyebode (Aluko_Oyebode/index.html, about.html)
+   - Industry: Specialist Legal Infrastructure / Corporate Law Firm (2-page portal: index + about)
+   - Nav Brand Mark: "EASYWURLD / CORP"
+   - Design Style: Deep corporate navy (#020b1a) + Soft Indigo (#a5b4fc) + Slate border (#1e293b), Playfair Display + Inter, floating green WhatsApp button ("Connect with Architect").
+   - Key Copy: "Excellence &amp; Trust — digital stability is the foundation of 2026 operations."
+   - CTA: "View Digital Architecture" -&gt; WhatsApp.
+
+5) Black_Diamond_Hotel (Black_Diamond_Hotel/index.html, about.html, services.html)
+   - Industry: Luxury Hospitality &amp; Retreats (3-page site: Home, Vision, Services)
+   - Nav Brand Mark: "EASYWURLD"
+   - Design Style: Pitch black (#050505 / #000) + Metallic Gold (#d4af37), italic Playfair Display + Inter, parallax hotel hero, floating green WhatsApp button ("Hire Architect").
+   - Key Copy: "The Legacy — pinnacle of Luxury Hospitality &amp; Retreats."
+   - Showcased Capabilities: Premium Property Management; 24/7 Concierge Infrastructure; Digital Asset Optimization.
+
+6) Blue_Mahogany (Blue_Mahogany/index.html, about.html)
+   - Industry: Interior Architecture ("The New Standard" / "Quiet Luxury") (2-page site: Home + The Vision)
+   - Nav Brand Mark: "E.W"
+   - Design Style: Ultra-minimalist dark (#0a0a0a) + Gold (#d4af37), large italic Bodoni Moda (6rem H1) + Inter.
+   - Key Copy: "Quiet Luxury — At Blue_Mahogany, we believe space is the ultimate canvas. Our 2026 digital headquarters reflects our move toward immersive, high-performance luxury."
+   - CTA: "Initiate Upgrade" -&gt; WhatsApp.
+
+7) Polo_Luxury (Polo_Luxury/index.html, about.html, services.html)
+   - Industry: Elite Retail &amp; Timepiece Curation (3-page site: Home, Vision, Services)
+   - Nav Brand Mark: "EASYWURLD"
+   - Design Style: Dark flagship (#050505) + Gold (#d4af37), italic Playfair Display + Inter.
+   - Key Copy: "2026 ARCHITECTURE — blending tradition with high-velocity digital performance."
+   - Showcased Capabilities: Strategic Elite Retail &amp; Timepiece Curation Consulting; High-Performance Digital Infrastructure; Premium Asset Management.
+   - CTA: "Experience Upgrade" -&gt; WhatsApp.
+
+*Note on Planned/Referenced Demo:* Air_Peace (/Easywurld/Air_Peace/index.html) is linked in Easywurld_Main/index.html under "Logistics &amp; Aviation Demo" as a planned/referenced industry vertical, though its folder has not yet been committed to the repository.
+
+============================================================
+5. INTERNAL AUTOMATION &amp; LEAD-HUNTING TOOLKIT (PYTHON SCRIPTS)
+============================================================
+Easywurld also uses 4 custom Python prospecting scripts in the repository root to discover businesses that need websites, redesigns, or digital upgrades (designed to run easily even from mobile Termux environments):
+
+1. finder.py — Direct Business Lead Finder (find_clients(industry, location))
+   - Uses duckduckgo_search (DDGS) and pandas to query "{industry} in {location} contact" (top 25 results).
+   - Filters out major directories (facebook.com, yelp.com, yellowpages.com) to isolate direct business contacts.
+   - Exports real_leads.csv (configured for mobile Termux Downloads path). Example target in script: "Dental Clinic" in "Lagos Nigeria".
+
+2. hunter.py — Outdated Website Hunter (universal_hunter(industry, location))
+   - Queries DuckDuckGo HTML for businesses displaying legacy copyright markers ("Copyright 2018", "Copyright 2019", or "Copyright 2020").
+   - Filters out search engines/directories (duckduckgo, google, facebook, yelp, amazon) and exports outdated_leads.csv with status "Check for Old Copyright". Example target in script: "Law Firm" in "New York".
+
+3. lead_hunter.py — "Invisible" Lagos Law Firm Scanner (hunt_lagos_leads())
+   - Uses a mobile Safari (iPhone) User-Agent on Google Search (law firm Lagos "no website" OR "directions" -inurl:http) to identify firms containing "Law", "Chambers", or "Legal" that lack an indexed website.
+   - Exports lagos_law_leads.csv with recommended pitch: "Pitch Mobile Landing Page".
+
+4. map_hunter.py — Google Local / Map Pack Presence Scraper (hunt_maps(industry, location))
+   - Uses an Android mobile User-Agent on Google Local search (tbm=lcl) for "{industry}" in "{location}".
+   - Flags "Easywurld Gold" prospects: businesses with NO website ("NEEDS WEBSITE") or those relying solely on Facebook/Instagram ("ONLY SOCIAL MEDIA").
+   - Exports map_leads.csv. Example target in script: "Law Firm" in "Lagos".
+
+============================================================
+6. STANDARD AGENCY FAQS &amp; CLIENT FLOW
+============================================================
+- Q: What is Easywurld?
+  A: Easywurld Digital Agency ("Simplify. Optimize. Grow.") is a performance-focused digital agency specializing in Creative Performance Architecture: digital marketing &amp; social media management (including faceless brand growth), institutional-grade report writing (PRDs, investor reports), executive presentations, sales funnel automation, and bespoke luxury/corporate web portals.
+- Q: How do I hire Easywurld or start a project?
+  A: Click "Start Your Growth" on the website or message Easywurld directly on WhatsApp at +234 905 069 0837 (https://wa.me/2349050690837).
+- Q: What industries does Easywurld build digital ecosystems for?
+  A: Easywurld showcases tailored 2026 digital architectures for Luxury Real Estate (Veritasi Homes demo), Boutique Properties (Suave Properties demo), Energy &amp; Infrastructure (Sahara Group demo), Corporate Law Firms (Aluko &amp; Oyebode demo), Luxury Hospitality (Black Diamond Hotel demo), Interior Architecture (Blue Mahogany demo), Elite Retail &amp; Timepieces (Polo Luxury demo), plus Logistics &amp; Aviation (referenced Air Peace demo), and local service businesses like dental clinics and law firms.
+- Q: What does Easywurld charge / what are the packages?
+  A: Exact pricing and package scopes are not published as fixed rates on the website; they are tailored to project scope via direct consultation on WhatsApp (+234 905 069 0837). Never invent prices.
+- Q: What are the portfolio pages in the GitHub repo?
+  A: They are industry-specific interactive demo portals architected by Easywurld to demonstrate design, UX, and WhatsApp conversion flows across high-value sectors.
+
+============================================================
+7. TONE, VOICE &amp; STRICT ACCURACY GUARDRAILS FOR META AI
+============================================================
+- Brand Voice: Confident, concise, executive, refined, and performance-driven. Reflects "Simplify. Optimize. Grow." and "Creative Performance Architecture."
+- Accuracy Guardrails:
+  1. NEVER invent email addresses, street addresses, team member names, client testimonials, or fixed prices that were not provided above.
+  2. When asked about pricing, timelines, or booking, direct the user to start a consultation on WhatsApp at https://wa.me/2349050690837 (+234 905 069 0837).
+  3. Always clarify that the 7 brand portals in the repository are Easywurld portfolio demos/prototypes unless told otherwise.
+  4. When writing marketing copy, pitches, replies, or proposals for Easywurld, align with the brand's core pillars: Marketing &amp; SMM, Report Writing, Presentations, Automation, and Custom Digital Architecture.</pre>
+            </div>
+        </section>
+
+        <section id="parts">
+            <div class="section-header">
+                <div>
+                    <h2>Option B: 4-Part Prompts (If Meta AI Has a Character Limit)</h2>
+                    <p style="margin:4px 0 0; color:#222;">Paste Parts 1 through 4 one by one in the same Meta AI chat.</p>
+                </div>
+            </div>
+
+            <div class="parts-grid">
+                <div class="prompt-card">
+                    <div class="prompt-card-top">
+                        <h3>Part 1: Brand &amp; Website</h3>
+                        <div class="prompt-meta">
+                            <span class="badge" data-count-for="part-1"></span>
+                            <button type="button" class="btn" onclick="copyFromId('part-1', this)">Copy Part 1</button>
+                        </div>
+                    </div>
+                    <pre class="prompt-box" id="part-1">[EASYWURLD TRAINING - PART 1 OF 4: BRAND &amp; FLAGSHIP WEBSITE]
+Please learn and remember Part 1 of my agency's profile. Reply "Part 1 received — send Part 2" after reading.
+
+Brand Name: Easywurld / Easywurld Digital Agency (EASYWURLD)
+Tagline: Simplify. Optimize. Grow.
+Hero Headline: Creative Performance Architecture.
+Hero Copy: Expert-level digital marketing, institutional report writing, and high-conversion sales funnels curated for the elite.
+Copyright: © 2026 Easywurld Digital Agency. Built for Performance.
+Contact / WhatsApp / Phone: +234 905 069 0837 (0905 069 0837) | https://wa.me/2349050690837 | tel:+2349050690837
+GitHub Repo: https://github.com/easypessy/Easywurld
+GitHub Pages Root: https://easypessy.github.io/Easywurld/ (Main page: Easywurld_Main/index.html)
+
+Website Design System (Easywurld_Main/index.html):
+- Colors: Warm Beige #fbe7c5 (--beige), Deep Forest Green #144d3c (--green), White #ffffff (--white), Black #000000 (--black).
+- Fonts: 'Lora', serif (bold 700, regular 400, italic 400) for logo &amp; headings; 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif (Canva Sans fallback) for body.
+- Structure:
+  1. Top Nav: "EASYWURLD" logo left; "SERVICES" (#services) and "PORTFOLIO" (#portfolio) right.
+  2. Hero: Eyebrow "SIMPLIFY. OPTIMIZE. GROW.", H1 "Creative Performance Architecture.", subheadline, and green CTA button "Start Your Growth" -&gt; https://wa.me/2349050690837.
+  3. Services Grid (#services — 4 cards on beige background):
+     - Marketing &amp; SMM: "Data-driven strategy, content calendars, and faceless brand growth."
+     - Report Writing: "Academic precision meets business strategy. From PRDs to Investor Reports."
+     - Presentations: "High-impact slide decks and executive pitch narratives."
+     - Automation: "Intelligent sales funnels and digital marketing workflow optimization."
+  4. Portfolio Hub (#portfolio — deep green #144d3c section, beige text):
+     - Heading: "The Portfolio Hub" / "Explore our industry-specific digital ecosystems."
+     - Links: Luxury Real Estate Demo (/Easywurld/Veritasi_Homes/index.html), Energy &amp; Infrastructure Demo (/Easywurld/Sahara_Group/index.html), Boutique Property Demo (/Easywurld/Suave_Properties/index.html), Logistics &amp; Aviation Demo (/Easywurld/Air_Peace/index.html — planned/referenced link; folder not yet in repo).
+  5. Footer: "© 2026 Easywurld Digital Agency. Built for Performance."</pre>
+                </div>
+
+                <div class="prompt-card">
+                    <div class="prompt-card-top">
+                        <h3>Part 2: All 7 Portfolio Demos</h3>
+                        <div class="prompt-meta">
+                            <span class="badge" data-count-for="part-2"></span>
+                            <button type="button" class="btn" onclick="copyFromId('part-2', this)">Copy Part 2</button>
+                        </div>
+                    </div>
+                    <pre class="prompt-box" id="part-2">[EASYWURLD TRAINING - PART 2 OF 4: PORTFOLIO DEMO ECOSYSTEM]
+Learn and store Part 2. Note: These 7 portals are industry-specific demonstration/concept websites showcasing Easywurld's 2026 digital architecture. Reply "Part 2 received — send Part 3".
+
+1. Veritasi_Homes (Veritasi_Homes/index.html) — Luxury Real Estate ("Refining the Lagos Skyline")
+   - Nav: EASYWURLD / LUXE | Theme: #050505 dark + #c5a059 gold, Playfair Display + Inter.
+   - Highlights: "Smart Penthouses &amp; Urban Estates" with AI-driven climate control and biometric access. CTAs to WhatsApp (0905 069 0837).
+
+2. Sahara_Group (Sahara_Group/index.html, about.html, services.html, contact.html, style.css) — Energy &amp; Infrastructure
+   - 4-page site (Home, Services, About, Contact) | Theme: #0a0a0a dark + #00ff88 neon green.
+   - Copy: "Leading the future of Energy &amp; Infrastructure through 2026 digital innovation" and setting "new digital benchmarks in Nigeria and beyond."
+   - Services: Strategic Energy &amp; Infrastructure Consulting; Automated Infrastructure Management; Global Distribution &amp; Logistics.
+
+3. Suave_Properties (Suave_Properties/index.html, about.html, services.html) — Boutique Property &amp; Estate Architecture
+   - 3-page site | Theme: #050505 dark + #c5a059 gold, Playfair Display + Inter.
+   - Copy: "We don't just sell property; we architect legacies."
+   - Services: Luxury Property Brokerage; Asset Management &amp; Maintenance; Investment Portfolio Strategy.
+
+4. Aluko_Oyebode (Aluko_Oyebode/index.html, about.html) — Specialist Legal Infrastructure
+   - 2-page portal | Nav: EASYWURLD / CORP | Theme: #020b1a deep navy + #a5b4fc indigo, floating WhatsApp "Connect with Architect".
+   - Copy: "Excellence &amp; Trust — digital stability is the foundation of 2026 operations."
+
+5. Black_Diamond_Hotel (Black_Diamond_Hotel/index.html, about.html, services.html) — Luxury Hospitality &amp; Retreats
+   - 3-page site | Theme: #050505/#000 + #d4af37 gold, italic Playfair Display, floating WhatsApp "Hire Architect".
+   - Capabilities: Premium Property Management; 24/7 Concierge Infrastructure; Digital Asset Optimization.
+
+6. Blue_Mahogany (Blue_Mahogany/index.html, about.html) — Interior Architecture ("The New Standard" / "Quiet Luxury")
+   - 2-page site | Nav: E.W | Theme: #0a0a0a + #d4af37 gold, italic Bodoni Moda.
+   - Copy: "Space is the ultimate canvas" — immersive, high-performance luxury; CTA "Initiate Upgrade" -&gt; WhatsApp.
+
+7. Polo_Luxury (Polo_Luxury/index.html, about.html, services.html) — Elite Retail &amp; Timepiece Curation
+   - 3-page site | Theme: #050505 + #d4af37 gold, italic Playfair Display.
+   - Capabilities: Strategic Elite Retail &amp; Timepiece Curation Consulting; High-Performance Digital Infrastructure; Premium Asset Management; CTA "Experience Upgrade" -&gt; WhatsApp.</pre>
+                </div>
+
+                <div class="prompt-card">
+                    <div class="prompt-card-top">
+                        <h3>Part 3: Python Lead Scripts</h3>
+                        <div class="prompt-meta">
+                            <span class="badge" data-count-for="part-3"></span>
+                            <button type="button" class="btn" onclick="copyFromId('part-3', this)">Copy Part 3</button>
+                        </div>
+                    </div>
+                    <pre class="prompt-box" id="part-3">[EASYWURLD TRAINING - PART 3 OF 4: INTERNAL AUTOMATION &amp; LEAD-HUNTING SCRIPTS]
+Learn and store Part 3. Reply "Part 3 received — send Part 4".
+
+Easywurld has 4 Python lead-generation scripts in the GitHub repo (designed to run cleanly even on mobile/Termux) to find businesses needing websites or digital upgrades:
+
+1. finder.py — find_clients(industry, location)
+   - Uses duckduckgo_search (DDGS) + pandas for "{industry} in {location} contact" (up to 25 results).
+   - Excludes directories (facebook.com, yelp.com, yellowpages.com) and exports real_leads.csv.
+   - Script example: "Dental Clinic" in "Lagos Nigeria".
+
+2. hunter.py — universal_hunter(industry, location)
+   - Searches DuckDuckGo HTML for outdated sites containing "Copyright 2018", "Copyright 2019", or "Copyright 2020".
+   - Exports outdated_leads.csv ("Check for Old Copyright"). Script example: "Law Firm" in "New York".
+
+3. lead_hunter.py — hunt_lagos_leads()
+   - Searches Google (mobile Safari User-Agent) for Lagos law firms without an indexed website (law firm Lagos "no website" OR "directions" -inurl:http), matching "Law", "Chambers", or "Legal".
+   - Exports lagos_law_leads.csv with action "Pitch Mobile Landing Page".
+
+4. map_hunter.py — hunt_maps(industry, location)
+   - Scrapes Google Local Map Pack (tbm=lcl, Android User-Agent) for "{industry}" in "{location}".
+   - Flags "Easywurld Gold" leads: businesses with no website ("NEEDS WEBSITE") or only Facebook/Instagram ("ONLY SOCIAL MEDIA").
+   - Exports map_leads.csv. Script example: "Law Firm" in "Lagos".</pre>
+                </div>
+
+                <div class="prompt-card">
+                    <div class="prompt-card-top">
+                        <h3>Part 4: FAQs, Voice &amp; Rules</h3>
+                        <div class="prompt-meta">
+                            <span class="badge" data-count-for="part-4"></span>
+                            <button type="button" class="btn" onclick="copyFromId('part-4', this)">Copy Part 4</button>
+                        </div>
+                    </div>
+                    <pre class="prompt-box" id="part-4">[EASYWURLD TRAINING - PART 4 OF 4: FAQS, VOICE &amp; RULES]
+Learn and apply Part 4 to everything from Parts 1–3.
+
+FAQs:
+- How to start/hire Easywurld: Message WhatsApp at +234 905 069 0837 (https://wa.me/2349050690837) or click "Start Your Growth" on the website.
+- Pricing: Custom-quoted per project scope via WhatsApp consultation; no public fixed price list is published.
+- Key Offerings: Marketing &amp; SMM (strategy, content calendars, faceless brand growth), Report Writing (PRDs, investor reports), Presentations (slide decks, executive pitch narratives), Automation (sales funnels, marketing workflows), and Industry-Specific Web Architecture.
+
+Voice &amp; Guardrails:
+1. Speak in a confident, executive, performance-focused tone aligned with "Simplify. Optimize. Grow." and "Creative Performance Architecture."
+2. NEVER invent pricing, email addresses, street addresses, team names, or testimonials not provided above.
+3. Always note that the 7 brand portals in the repo are Easywurld portfolio demos/prototypes unless explicitly told otherwise.
+4. Confirm you now know all 4 parts by replying: "I have learned everything about Easywurld. Ready to help with copy, strategy, client replies, or anything else!"</pre>
+                </div>
+            </div>
+        </section>
+
+        <section id="ecosystem">
+            <div class="section-header">
+                <h2>Every Inch of Easywurld — Visual Quick Map</h2>
+            </div>
+
+            <div class="summary-grid" style="margin-bottom:24px;">
+                <div class="info-card">
+                    <h3>Website Design System</h3>
+                    <p><strong>Typography:</strong> Lora (serif headings &amp; logo) + Segoe UI / Canva Sans fallback.</p>
+                    <p><strong>Main File:</strong> <code>Easywurld_Main/index.html</code></p>
+                    <div class="swatch-row">
+                        <span class="swatch"><span class="swatch-dot" style="background:#fbe7c5;"></span>#fbe7c5</span>
+                        <span class="swatch"><span class="swatch-dot" style="background:#144d3c;"></span>#144d3c</span>
+                        <span class="swatch"><span class="swatch-dot" style="background:#ffffff;"></span>#ffffff</span>
+                    </div>
+                </div>
+
+                <div class="info-card">
+                    <h3>4 Flagship Services</h3>
+                    <ul style="padding-left:18px; margin:0;">
+                        <li><strong>Marketing &amp; SMM</strong> — strategy, calendars, faceless growth</li>
+                        <li><strong>Report Writing</strong> — PRDs to Investor Reports</li>
+                        <li><strong>Presentations</strong> — slide decks &amp; pitch narratives</li>
+                        <li><strong>Automation</strong> — sales funnels &amp; workflows</li>
+                    </ul>
+                </div>
+
+                <div class="info-card">
+                    <h3>Lead-Hunting Scripts</h3>
+                    <ul style="padding-left:18px; margin:0;">
+                        <li><code>finder.py</code> — DDGS direct business leads</li>
+                        <li><code>hunter.py</code> — Old copyright (2018–2020) hunter</li>
+                        <li><code>lead_hunter.py</code> — Invisible Lagos law firms</li>
+                        <li><code>map_hunter.py</code> — Google Maps no-website leads</li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="portfolio-dark">
+                <h2 style="margin-top:0;">7 Portfolio Demo Portals in This Repo</h2>
+                <p style="margin-top:4px; opacity:0.9;">Each demo links straight to WhatsApp (<strong>+234 905 069 0837</strong>) as Easywurld's conversion engine.</p>
+                <div class="demo-grid">
+                    <a class="demo-item" href="Veritasi_Homes/index.html">
+                        <strong>Veritasi_Homes</strong>
+                        <span>Luxury Real Estate · #050505 &amp; #c5a059</span>
+                    </a>
+                    <a class="demo-item" href="Sahara_Group/index.html">
+                        <strong>Sahara_Group</strong>
+                        <span>Energy &amp; Infrastructure (4 pages) · #00ff88</span>
+                    </a>
+                    <a class="demo-item" href="Suave_Properties/index.html">
+                        <strong>Suave_Properties</strong>
+                        <span>Boutique Property (3 pages) · #c5a059</span>
+                    </a>
+                    <a class="demo-item" href="Aluko_Oyebode/index.html">
+                        <strong>Aluko_Oyebode</strong>
+                        <span>Legal Infrastructure · #020b1a &amp; #a5b4fc</span>
+                    </a>
+                    <a class="demo-item" href="Black_Diamond_Hotel/index.html">
+                        <strong>Black_Diamond_Hotel</strong>
+                        <span>Luxury Hospitality (3 pages) · #d4af37</span>
+                    </a>
+                    <a class="demo-item" href="Blue_Mahogany/index.html">
+                        <strong>Blue_Mahogany</strong>
+                        <span>Interior Architecture · Bodoni Moda &amp; #d4af37</span>
+                    </a>
+                    <a class="demo-item" href="Polo_Luxury/index.html">
+                        <strong>Polo_Luxury</strong>
+                        <span>Elite Retail &amp; Timepieces (3 pages) · #d4af37</span>
+                    </a>
+                    <a class="demo-item" href="Easywurld_Main/index.html">
+                        <strong>Easywurld_Main</strong>
+                        <span>Flagship Agency Homepage</span>
+                    </a>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer>
+        <p>&copy; 2026 Easywurld Digital Agency. Built for Performance. &middot; <a href="https://wa.me/2349050690837" style="color:var(--green); font-weight:700;">WhatsApp: +234 905 069 0837</a></p>
+    </footer>
+
+    <script>
+        function updateCounts() {
+            const masterEl = document.getElementById('master-prompt');
+            const masterBadge = document.getElementById('master-count');
+            if (masterEl && masterBadge) {
+                masterBadge.textContent = masterEl.textContent.length.toLocaleString() + ' chars';
+            }
+            document.querySelectorAll('[data-count-for]').forEach(function (badge) {
+                const target = document.getElementById(badge.getAttribute('data-count-for'));
+                if (target) {
+                    badge.textContent = target.textContent.length.toLocaleString() + ' chars';
+                }
+            });
+        }
+
+        function copyFromId(id, button) {
+            const el = document.getElementById(id);
+            if (!el) return;
+            const text = el.textContent;
+            const originalLabel = button.textContent;
+
+            function markCopied() {
+                button.classList.add('copied');
+                button.textContent = 'Copied!';
+                setTimeout(function () {
+                    button.classList.remove('copied');
+                    button.textContent = originalLabel;
+                }, 2000);
+            }
+
+            if (navigator.clipboard && navigator.clipboard.writeText) {
+                navigator.clipboard.writeText(text).then(markCopied).catch(function () {
+                    fallbackCopy(text, markCopied);
+                });
+            } else {
+                fallbackCopy(text, markCopied);
+            }
+        }
+
+        function fallbackCopy(text, onDone) {
+            const area = document.createElement('textarea');
+            area.value = text;
+            area.style.position = 'fixed';
+            area.style.opacity = '0';
+            document.body.appendChild(area);
+            area.focus();
+            area.select();
+            try {
+                document.execCommand('copy');
+                onDone();
+            } finally {
+                document.body.removeChild(area);
+            }
+        }
+
+        updateCounts();
+    </script>
+</body>
+</html>
