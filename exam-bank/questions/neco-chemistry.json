@@ -1,0 +1,96 @@
+{
+  "exam": "NECO",
+  "subject": "Chemistry",
+  "syllabus": "SSCE 2026",
+  "license": "original",
+  "questions": [
+    {
+      "id": "NECO-CHM-0001",
+      "topic": "Atomic Structure",
+      "difficulty": "easy",
+      "type": "mcq",
+      "question": "The chemical symbol for potassium is ____.",
+      "options": { "A": "P", "B": "Po", "C": "K", "D": "Pt" },
+      "answer": "C",
+      "explanation": "Potassium's symbol is K (from its Latin name kalium). P is phosphorus, Po is polonium, Pt is platinum.",
+      "source": "original"
+    },
+    {
+      "id": "NECO-CHM-0002",
+      "topic": "Acids, Bases and Salts",
+      "difficulty": "easy",
+      "type": "mcq",
+      "question": "The pH of a neutral solution at 25°C is ____.",
+      "options": { "A": "0", "B": "7", "C": "10", "D": "14" },
+      "answer": "B",
+      "explanation": "A neutral solution has pH 7. Values below 7 are acidic; values above 7 are alkaline.",
+      "source": "original"
+    },
+    {
+      "id": "NECO-CHM-0003",
+      "topic": "Periodic Table",
+      "difficulty": "easy",
+      "type": "mcq",
+      "question": "Which of the following is a noble gas?",
+      "options": { "A": "Oxygen", "B": "Nitrogen", "C": "Helium", "D": "Chlorine" },
+      "answer": "C",
+      "explanation": "Helium is a noble (inert) gas in Group 0 of the periodic table.",
+      "source": "original"
+    },
+    {
+      "id": "NECO-CHM-0004",
+      "topic": "Compounds",
+      "difficulty": "easy",
+      "type": "mcq",
+      "question": "Common table salt is chemically known as ____.",
+      "options": { "A": "sodium hydroxide", "B": "sodium chloride", "C": "sodium carbonate", "D": "sodium bicarbonate" },
+      "answer": "B",
+      "explanation": "Table salt is sodium chloride (NaCl).",
+      "source": "original"
+    },
+    {
+      "id": "NECO-CHM-0005",
+      "topic": "Atomic Structure",
+      "difficulty": "easy",
+      "type": "mcq",
+      "question": "How many protons are there in an atom of carbon?",
+      "options": { "A": "4", "B": "6", "C": "12", "D": "14" },
+      "answer": "B",
+      "explanation": "Carbon has atomic number 6, which means it has 6 protons.",
+      "source": "original"
+    },
+    {
+      "id": "NECO-CHM-0006",
+      "topic": "Physical and Chemical Changes",
+      "difficulty": "medium",
+      "type": "mcq",
+      "question": "Which of the following is a physical change?",
+      "options": { "A": "burning wood", "B": "melting ice", "C": "rusting iron", "D": "digesting food" },
+      "answer": "B",
+      "explanation": "Melting ice only changes the state of water (solid to liquid); no new substance is formed. The others form new substances.",
+      "source": "original"
+    },
+    {
+      "id": "NECO-CHM-0007",
+      "topic": "Separation Techniques",
+      "difficulty": "easy",
+      "type": "mcq",
+      "question": "The process by which a liquid changes into a gas at any temperature is called ____.",
+      "options": { "A": "condensation", "B": "evaporation", "C": "sublimation", "D": "distillation" },
+      "answer": "B",
+      "explanation": "Evaporation is the change of a liquid to a gas at the surface of the liquid, at any temperature.",
+      "source": "original"
+    },
+    {
+      "id": "NECO-CHM-0008",
+      "topic": "Acids, Bases and Salts",
+      "difficulty": "medium",
+      "type": "mcq",
+      "question": "The reaction between an acid and a base produces ____.",
+      "options": { "A": "salt and water only", "B": "salt and carbon dioxide", "C": "water and hydrogen", "D": "acid and salt" },
+      "answer": "A",
+      "explanation": "Neutralisation: acid + base → salt + water (e.g. HCl + NaOH → NaCl + H₂O).",
+      "source": "original"
+    }
+  ]
+}

@@ -1,0 +1,96 @@
+{
+  "exam": "WAEC",
+  "subject": "Mathematics",
+  "syllabus": "WASSCE 2026",
+  "license": "original",
+  "questions": [
+    {
+      "id": "WAEC-MTH-0001",
+      "topic": "Fractions",
+      "difficulty": "easy",
+      "type": "mcq",
+      "question": "Simplify ¾ + ⅔.",
+      "options": { "A": "1 5/12", "B": "1 1/6", "C": "5/7", "D": "7/12" },
+      "answer": "A",
+      "explanation": "Common denominator 12: 9/12 + 8/12 = 17/12 = 1 5/12.",
+      "source": "original"
+    },
+    {
+      "id": "WAEC-MTH-0002",
+      "topic": "Ratio",
+      "difficulty": "easy",
+      "type": "mcq",
+      "question": "The ratio of boys to girls in a class is 3 : 5. If there are 40 students, how many girls are there?",
+      "options": { "A": "15", "B": "20", "C": "25", "D": "30" },
+      "answer": "C",
+      "explanation": "Girls = 5/8 of the class = 5/8 × 40 = 25.",
+      "source": "original"
+    },
+    {
+      "id": "WAEC-MTH-0003",
+      "topic": "Mensuration - Volume",
+      "difficulty": "medium",
+      "type": "mcq",
+      "question": "Find the volume of a cylinder of radius 7 cm and height 10 cm. (Take π = 22/7)",
+      "options": { "A": "770 cm³", "B": "1,232 cm³", "C": "1,540 cm³", "D": "2,200 cm³" },
+      "answer": "C",
+      "explanation": "Volume = πr²h = 22/7 × 7² × 10 = 22/7 × 49 × 10 = 1,540 cm³.",
+      "source": "original"
+    },
+    {
+      "id": "WAEC-MTH-0004",
+      "topic": "Statistics - Mean",
+      "difficulty": "easy",
+      "type": "mcq",
+      "question": "Find the mean of the numbers 4, 8, 10, 12 and 16.",
+      "options": { "A": "8", "B": "9", "C": "10", "D": "12" },
+      "answer": "C",
+      "explanation": "Mean = (4+8+10+12+16) ÷ 5 = 50 ÷ 5 = 10.",
+      "source": "original"
+    },
+    {
+      "id": "WAEC-MTH-0005",
+      "topic": "Percentage",
+      "difficulty": "easy",
+      "type": "mcq",
+      "question": "Increase ₦1,200 by 25%.",
+      "options": { "A": "₦1,300", "B": "₦1,400", "C": "₦1,500", "D": "₦1,600" },
+      "answer": "C",
+      "explanation": "25% of 1,200 = 300, so the new amount is 1,200 + 300 = ₦1,500.",
+      "source": "original"
+    },
+    {
+      "id": "WAEC-MTH-0006",
+      "topic": "Geometry - Angles",
+      "difficulty": "medium",
+      "type": "mcq",
+      "question": "The angles of a triangle are (2x)°, (3x)° and (4x)°. Find x.",
+      "options": { "A": "15", "B": "20", "C": "30", "D": "45" },
+      "answer": "B",
+      "explanation": "Angles in a triangle add up to 180°: 2x + 3x + 4x = 9x = 180, so x = 20.",
+      "source": "original"
+    },
+    {
+      "id": "WAEC-MTH-0007",
+      "topic": "Fractions - Decimals",
+      "difficulty": "easy",
+      "type": "mcq",
+      "question": "Express 0.75 as a fraction in its lowest terms.",
+      "options": { "A": "½", "B": "¾", "C": "⅔", "D": "7/10" },
+      "answer": "B",
+      "explanation": "0.75 = 75/100 = ¾ when divided top and bottom by 25.",
+      "source": "original"
+    },
+    {
+      "id": "WAEC-MTH-0008",
+      "topic": "Probability",
+      "difficulty": "medium",
+      "type": "mcq",
+      "question": "A fair die is thrown once. Find the probability of obtaining a prime number.",
+      "options": { "A": "1/6", "B": "1/3", "C": "1/2", "D": "2/3" },
+      "answer": "C",
+      "explanation": "Prime numbers on a die are 2, 3 and 5 — that is 3 out of 6 outcomes = 3/6 = 1/2.",
+      "source": "original"
+    }
+  ]
+}

@@ -1,0 +1,96 @@
+{
+  "exam": "JAMB",
+  "subject": "English Language",
+  "syllabus": "UTME 2026",
+  "license": "original",
+  "questions": [
+    {
+      "id": "JAMB-ENG-0001",
+      "topic": "Synonyms",
+      "difficulty": "easy",
+      "type": "mcq",
+      "question": "Choose the option nearest in meaning to the word in capital letters: The manager gave a CONCISE report.",
+      "options": { "A": "long", "B": "brief and clear", "C": "confusing", "D": "boring" },
+      "answer": "B",
+      "explanation": "Concise means short, brief and to the point — with no wasted words.",
+      "source": "original"
+    },
+    {
+      "id": "JAMB-ENG-0002",
+      "topic": "Antonyms",
+      "difficulty": "easy",
+      "type": "mcq",
+      "question": "Choose the option opposite in meaning to the word in capital letters: Water was SCARCE during the dry season.",
+      "options": { "A": "dirty", "B": "abundant", "C": "cold", "D": "cheap" },
+      "answer": "B",
+      "explanation": "Scarce means in short supply; the opposite is abundant (plentiful).",
+      "source": "original"
+    },
+    {
+      "id": "JAMB-ENG-0003",
+      "topic": "Synonyms",
+      "difficulty": "easy",
+      "type": "mcq",
+      "question": "Choose the option nearest in meaning to the word in capital letters: She is a DILIGENT student.",
+      "options": { "A": "lazy", "B": "hardworking", "C": "quiet", "D": "brilliant" },
+      "answer": "B",
+      "explanation": "Diligent describes someone who works hard and carefully.",
+      "source": "original"
+    },
+    {
+      "id": "JAMB-ENG-0004",
+      "topic": "Grammar - Subjunctive",
+      "difficulty": "medium",
+      "type": "mcq",
+      "question": "Complete the sentence: If I ____ the principal, I would reduce the fees.",
+      "options": { "A": "am", "B": "was", "C": "were", "D": "be" },
+      "answer": "C",
+      "explanation": "In hypothetical (unreal) conditions, English uses the subjunctive 'were' for all persons: 'If I were...'.",
+      "source": "original"
+    },
+    {
+      "id": "JAMB-ENG-0005",
+      "topic": "Grammar - Concord",
+      "difficulty": "medium",
+      "type": "mcq",
+      "question": "Complete the sentence: Neither of the boys ____ ready for the examination.",
+      "options": { "A": "are", "B": "were", "C": "is", "D": "have been" },
+      "answer": "C",
+      "explanation": "'Neither' is singular, so it takes a singular verb: 'is ready'.",
+      "source": "original"
+    },
+    {
+      "id": "JAMB-ENG-0006",
+      "topic": "Idioms",
+      "difficulty": "easy",
+      "type": "mcq",
+      "question": "The expression 'to let the cat out of the bag' means to ____.",
+      "options": { "A": "release an animal", "B": "reveal a secret", "C": "cause confusion", "D": "escape from danger" },
+      "answer": "B",
+      "explanation": "The idiom means to disclose a secret, usually by mistake.",
+      "source": "original"
+    },
+    {
+      "id": "JAMB-ENG-0007",
+      "topic": "Lexical Structure - Conjunctions",
+      "difficulty": "medium",
+      "type": "mcq",
+      "question": "Complete the sentence: The students were tired; ____, they continued reading.",
+      "options": { "A": "therefore", "B": "moreover", "C": "nevertheless", "D": "consequently" },
+      "answer": "C",
+      "explanation": "'Nevertheless' introduces a contrast — despite being tired, they continued.",
+      "source": "original"
+    },
+    {
+      "id": "JAMB-ENG-0008",
+      "topic": "Oral English - Syllables",
+      "difficulty": "easy",
+      "type": "mcq",
+      "question": "Which of the following words has THREE syllables?",
+      "options": { "A": "table", "B": "beautiful", "C": "cat", "D": "nation" },
+      "answer": "B",
+      "explanation": "Beautiful is pronounced beau-ti-ful (3 syllables). Table and nation have 2; cat has 1.",
+      "source": "original"
+    }
+  ]
+}

@@ -1,0 +1,96 @@
+{
+  "exam": "SCHOLARSHIP",
+  "subject": "Aptitude (Quantitative & Verbal Reasoning)",
+  "syllabus": "Nigeria scholarship aptitude tests (NNPC/Total, Agbami & similar)",
+  "license": "original",
+  "questions": [
+    {
+      "id": "SCH-APT-0001",
+      "topic": "Quantitative Reasoning - Work",
+      "difficulty": "medium",
+      "type": "mcq",
+      "question": "If 3 workers finish a job in 6 days working at the same rate, how many days will 6 workers take to finish the same job?",
+      "options": { "A": "2 days", "B": "3 days", "C": "4 days", "D": "12 days" },
+      "answer": "B",
+      "explanation": "Total work = 3 × 6 = 18 worker-days. With 6 workers: 18 ÷ 6 = 3 days.",
+      "source": "original"
+    },
+    {
+      "id": "SCH-APT-0002",
+      "topic": "Quantitative Reasoning - Number Series",
+      "difficulty": "medium",
+      "type": "mcq",
+      "question": "Find the next number in the series: 2, 6, 12, 20, 30, __",
+      "options": { "A": "36", "B": "40", "C": "42", "D": "48" },
+      "answer": "C",
+      "explanation": "The differences are 4, 6, 8, 10 — increasing by 2. The next difference is 12, so 30 + 12 = 42.",
+      "source": "original"
+    },
+    {
+      "id": "SCH-APT-0003",
+      "topic": "Quantitative Reasoning - Percentage",
+      "difficulty": "medium",
+      "type": "mcq",
+      "question": "A shirt costs ₦2,400 after a 20% discount. What was the original price?",
+      "options": { "A": "₦2,880", "B": "₦3,000", "C": "₦3,120", "D": "₦3,200" },
+      "answer": "B",
+      "explanation": "₦2,400 represents 80% of the original price. Original = 2,400 ÷ 0.8 = ₦3,000.",
+      "source": "original"
+    },
+    {
+      "id": "SCH-APT-0004",
+      "topic": "Verbal Reasoning - Analogies",
+      "difficulty": "easy",
+      "type": "mcq",
+      "question": "Doctor is to Hospital as Teacher is to ____.",
+      "options": { "A": "Office", "B": "School", "C": "Library", "D": "Classroom" },
+      "answer": "B",
+      "explanation": "A doctor works in a hospital; a teacher works in a school. (The classroom is inside the school — 'school' is the institution parallel to 'hospital'.)",
+      "source": "original"
+    },
+    {
+      "id": "SCH-APT-0005",
+      "topic": "Verbal Reasoning - Coding",
+      "difficulty": "medium",
+      "type": "mcq",
+      "question": "If PAST is coded as RCUV, how will READ be coded? (Each letter moves forward by 2 places.)",
+      "options": { "A": "TGCF", "B": "TGCE", "C": "SGCF", "D": "TGDF" },
+      "answer": "A",
+      "explanation": "R→T, E→G, A→C, D→F, so READ becomes TGCF.",
+      "source": "original"
+    },
+    {
+      "id": "SCH-APT-0006",
+      "topic": "Quantitative Reasoning - Average",
+      "difficulty": "medium",
+      "type": "mcq",
+      "question": "The average of 5 numbers is 24. If one of the numbers is 30, what is the average of the remaining four?",
+      "options": { "A": "21", "B": "22.5", "C": "23", "D": "24" },
+      "answer": "B",
+      "explanation": "Total = 5 × 24 = 120. Remaining total = 120 − 30 = 90. Average = 90 ÷ 4 = 22.5.",
+      "source": "original"
+    },
+    {
+      "id": "SCH-APT-0007",
+      "topic": "Verbal Reasoning - Antonyms",
+      "difficulty": "easy",
+      "type": "mcq",
+      "question": "Choose the word opposite in meaning to GENEROUS.",
+      "options": { "A": "kind", "B": "stingy", "C": "willing", "D": "cheerful" },
+      "answer": "B",
+      "explanation": "Generous means giving freely; stingy means unwilling to give — the opposite.",
+      "source": "original"
+    },
+    {
+      "id": "SCH-APT-0008",
+      "topic": "Quantitative Reasoning - Clocks",
+      "difficulty": "medium",
+      "type": "mcq",
+      "question": "What is the angle between the hour and minute hands of a clock at 3:00?",
+      "options": { "A": "45°", "B": "60°", "C": "90°", "D": "120°" },
+      "answer": "C",
+      "explanation": "At 3:00 the minute hand is at 12 and the hour hand at 3. Each hour mark = 30°, so 3 × 30° = 90°.",
+      "source": "original"
+    }
+  ]
+}

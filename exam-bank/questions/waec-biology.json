@@ -1,0 +1,96 @@
+{
+  "exam": "WAEC",
+  "subject": "Biology",
+  "syllabus": "WASSCE 2026",
+  "license": "original",
+  "questions": [
+    {
+      "id": "WAEC-BIO-0001",
+      "topic": "Cell Structure",
+      "difficulty": "easy",
+      "type": "mcq",
+      "question": "Which organelle is the site of photosynthesis in a plant cell?",
+      "options": { "A": "Mitochondrion", "B": "Chloroplast", "C": "Ribosome", "D": "Golgi body" },
+      "answer": "B",
+      "explanation": "Chloroplasts contain chlorophyll, which traps light energy for photosynthesis.",
+      "source": "original"
+    },
+    {
+      "id": "WAEC-BIO-0002",
+      "topic": "Cell Structure",
+      "difficulty": "easy",
+      "type": "mcq",
+      "question": "The basic unit of life is the ____.",
+      "options": { "A": "tissue", "B": "organ", "C": "cell", "D": "system" },
+      "answer": "C",
+      "explanation": "All living things are made of cells — the cell is the smallest unit that can be called alive.",
+      "source": "original"
+    },
+    {
+      "id": "WAEC-BIO-0003",
+      "topic": "Classification",
+      "difficulty": "easy",
+      "type": "mcq",
+      "question": "Which of the following animals is a mammal?",
+      "options": { "A": "Frog", "B": "Lizard", "C": "Whale", "D": "Tilapia" },
+      "answer": "C",
+      "explanation": "Whales are mammals — they breathe with lungs, are warm-blooded and feed their young with milk.",
+      "source": "original"
+    },
+    {
+      "id": "WAEC-BIO-0004",
+      "topic": "Respiration",
+      "difficulty": "easy",
+      "type": "mcq",
+      "question": "Which gas is taken in by living organisms during respiration?",
+      "options": { "A": "Carbon dioxide", "B": "Nitrogen", "C": "Oxygen", "D": "Hydrogen" },
+      "answer": "C",
+      "explanation": "During respiration organisms take in oxygen and give out carbon dioxide.",
+      "source": "original"
+    },
+    {
+      "id": "WAEC-BIO-0005",
+      "topic": "Nutrition in Plants",
+      "difficulty": "easy",
+      "type": "mcq",
+      "question": "The process by which green plants manufacture their food is called ____.",
+      "options": { "A": "respiration", "B": "transpiration", "C": "photosynthesis", "D": "digestion" },
+      "answer": "C",
+      "explanation": "Photosynthesis uses sunlight, water and carbon dioxide to make glucose, with oxygen released.",
+      "source": "original"
+    },
+    {
+      "id": "WAEC-BIO-0006",
+      "topic": "Circulatory System",
+      "difficulty": "medium",
+      "type": "mcq",
+      "question": "Which blood vessel carries blood away from the heart?",
+      "options": { "A": "Vein", "B": "Artery", "C": "Capillary", "D": "Venule" },
+      "answer": "B",
+      "explanation": "Arteries carry blood away from the heart (veins bring blood back to the heart).",
+      "source": "original"
+    },
+    {
+      "id": "WAEC-BIO-0007",
+      "topic": "Cell Structure",
+      "difficulty": "medium",
+      "type": "mcq",
+      "question": "A plant cell differs from an animal cell by having ____.",
+      "options": { "A": "a nucleus", "B": "cytoplasm", "C": "a cell wall", "D": "a cell membrane" },
+      "answer": "C",
+      "explanation": "Plant cells have a rigid cell wall (and chloroplasts and a large vacuole) that animal cells do not have.",
+      "source": "original"
+    },
+    {
+      "id": "WAEC-BIO-0008",
+      "topic": "Nutrition - Vitamins",
+      "difficulty": "easy",
+      "type": "mcq",
+      "question": "Deficiency of vitamin C in humans causes ____.",
+      "options": { "A": "rickets", "B": "scurvy", "C": "night blindness", "D": "anaemia" },
+      "answer": "B",
+      "explanation": "Vitamin C deficiency causes scurvy (bleeding gums, poor wound healing). Rickets is caused by vitamin D deficiency, night blindness by vitamin A deficiency.",
+      "source": "original"
+    }
+  ]
+}

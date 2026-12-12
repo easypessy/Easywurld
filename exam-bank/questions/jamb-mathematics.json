@@ -1,0 +1,96 @@
+{
+  "exam": "JAMB",
+  "subject": "Mathematics",
+  "syllabus": "UTME 2026",
+  "license": "original",
+  "questions": [
+    {
+      "id": "JAMB-MTH-0001",
+      "topic": "Indices",
+      "difficulty": "easy",
+      "type": "mcq",
+      "question": "Simplify 2^3 × 2^4 ÷ 2^5.",
+      "options": { "A": "2", "B": "4", "C": "8", "D": "16" },
+      "answer": "B",
+      "explanation": "Add the indices when multiplying and subtract when dividing: 2^(3+4-5) = 2^2 = 4.",
+      "source": "original"
+    },
+    {
+      "id": "JAMB-MTH-0002",
+      "topic": "Quadratic Equations",
+      "difficulty": "easy",
+      "type": "mcq",
+      "question": "Solve x² − 5x + 6 = 0.",
+      "options": { "A": "x = 2 or x = 3", "B": "x = −2 or x = −3", "C": "x = 1 or x = 6", "D": "x = −1 or x = −6" },
+      "answer": "A",
+      "explanation": "Factorise: (x − 2)(x − 3) = 0, so x = 2 or x = 3.",
+      "source": "original"
+    },
+    {
+      "id": "JAMB-MTH-0003",
+      "topic": "Sets",
+      "difficulty": "easy",
+      "type": "mcq",
+      "question": "If A = {1, 2, 3, 4} and B = {3, 4, 5}, find A ∩ B.",
+      "options": { "A": "{1, 2}", "B": "{3, 4}", "C": "{5}", "D": "{1, 2, 3, 4, 5}" },
+      "answer": "B",
+      "explanation": "A ∩ B means the elements common to both sets, which are 3 and 4.",
+      "source": "original"
+    },
+    {
+      "id": "JAMB-MTH-0004",
+      "topic": "Simple Interest",
+      "difficulty": "easy",
+      "type": "mcq",
+      "question": "Find the simple interest on ₦20,000 at 5% per annum for 3 years.",
+      "options": { "A": "₦2,500", "B": "₦3,000", "C": "₦3,500", "D": "₦4,000" },
+      "answer": "B",
+      "explanation": "Simple interest = P × R × T ÷ 100 = 20,000 × 5 × 3 ÷ 100 = ₦3,000.",
+      "source": "original"
+    },
+    {
+      "id": "JAMB-MTH-0005",
+      "topic": "Logarithms",
+      "difficulty": "easy",
+      "type": "mcq",
+      "question": "Evaluate log₁₀ 1000.",
+      "options": { "A": "2", "B": "3", "C": "4", "D": "10" },
+      "answer": "B",
+      "explanation": "1000 = 10³, so log₁₀ 1000 = 3.",
+      "source": "original"
+    },
+    {
+      "id": "JAMB-MTH-0006",
+      "topic": "Progressions",
+      "difficulty": "medium",
+      "type": "mcq",
+      "question": "Find the 5th term of the arithmetic progression 2, 5, 8, ...",
+      "options": { "A": "11", "B": "12", "C": "14", "D": "17" },
+      "answer": "C",
+      "explanation": "First term a = 2, common difference d = 3. The 5th term = a + 4d = 2 + 12 = 14.",
+      "source": "original"
+    },
+    {
+      "id": "JAMB-MTH-0007",
+      "topic": "Surds",
+      "difficulty": "medium",
+      "type": "mcq",
+      "question": "Simplify √50 + √8.",
+      "options": { "A": "5√2", "B": "6√2", "C": "7√2", "D": "9√2" },
+      "answer": "C",
+      "explanation": "√50 = 5√2 and √8 = 2√2, so the sum is 5√2 + 2√2 = 7√2.",
+      "source": "original"
+    },
+    {
+      "id": "JAMB-MTH-0008",
+      "topic": "Profit and Loss",
+      "difficulty": "medium",
+      "type": "mcq",
+      "question": "A shirt was sold for ₦4,600 at a profit of 15%. Find the cost price.",
+      "options": { "A": "₦3,910", "B": "₦4,000", "C": "₦4,250", "D": "₦5,290" },
+      "answer": "B",
+      "explanation": "Selling price = 115% of cost price, so cost price = 4,600 ÷ 1.15 = ₦4,000.",
+      "source": "original"
+    }
+  ]
+}

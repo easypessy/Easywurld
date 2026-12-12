@@ -1,0 +1,89 @@
+{
+  "exam": "IGCSE",
+  "subject": "English Language",
+  "syllabus": "Cambridge IGCSE English (Second Language)",
+  "license": "original",
+  "questions": [
+    {
+      "id": "IGCSE-ENG-0001",
+      "topic": "Punctuation - Direct Speech",
+      "difficulty": "easy",
+      "type": "mcq",
+      "question": "Which sentence is punctuated correctly?",
+      "options": {
+        "A": "\"Where are you going?\" she asked.",
+        "B": "\"Where are you going\"? she asked.",
+        "C": "\"Where are you going?\" She asked.",
+        "D": \"\"Where are you going\" she asked?\"
+      },
+      "answer": "A",
+      "explanation": "The question mark goes inside the quotation marks, the reporting clause follows the closing quotes, and 'she' stays lowercase. Full stop at the end.",
+      "source": "original"
+    },
+    {
+      "id": "IGCSE-ENG-0002",
+      "topic": "Grammar - Their/There/They're",
+      "difficulty": "easy",
+      "type": "mcq",
+      "question": "Which sentence uses the words correctly?",
+      "options": {
+        "A": "Their going to there school over they're.",
+        "B": "They're going to their school over there.",
+        "C": "There going to they're school over their.",
+        "D": "They're going to there school over their."
+      },
+      "answer": "B",
+      "explanation": "They're = they are; their = belonging to them; there = a place. 'They're going to their school over there' is correct.",
+      "source": "original"
+    },
+    {
+      "id": "IGCSE-ENG-0003",
+      "topic": "Figurative Language",
+      "difficulty": "easy",
+      "type": "mcq",
+      "question": "\"As busy as a bee\" is an example of a ____.",
+      "options": { "A": "metaphor", "B": "simile", "C": "personification", "D": "hyperbole" },
+      "answer": "B",
+      "explanation": "A simile compares two things using 'as' or 'like'. 'As busy as a bee' uses 'as ... as'.",
+      "source": "original"
+    },
+    {
+      "id": "IGCSE-ENG-0004",
+      "topic": "Register and Style",
+      "difficulty": "medium",
+      "type": "mcq",
+      "question": "Which sentence is the most FORMAL?",
+      "options": {
+        "A": "Come to the meeting, please.",
+        "B": "We request your presence at the meeting.",
+        "C": "You should totally come for the meeting.",
+        "D": "Please make sure you show up for the meeting."
+      },
+      "answer": "B",
+      "explanation": "'We request your presence' uses formal, impersonal language suitable for official writing.",
+      "source": "original"
+    },
+    {
+      "id": "IGCSE-ENG-0005",
+      "topic": "Grammar - Plurals",
+      "difficulty": "easy",
+      "type": "mcq",
+      "question": "What is the correct plural of 'child'?",
+      "options": { "A": "childs", "B": "childes", "C": "children", "D": "childrens" },
+      "answer": "C",
+      "explanation": "The plural of 'child' is 'children' (an irregular plural).",
+      "source": "original"
+    },
+    {
+      "id": "IGCSE-ENG-0006",
+      "topic": "Grammar - Voice",
+      "difficulty": "medium",
+      "type": "mcq",
+      "question": "\"The ball was kicked by the boy.\" This sentence is in the ____ voice.",
+      "options": { "A": "active", "B": "passive", "C": "imperative", "D": "interrogative" },
+      "answer": "B",
+      "explanation": "In the passive voice the subject receives the action: 'The ball was kicked (by the boy)'.",
+      "source": "original"
+    }
+  ]
+}

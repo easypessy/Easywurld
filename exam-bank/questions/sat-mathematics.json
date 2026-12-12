@@ -1,0 +1,74 @@
+{
+  "exam": "SAT",
+  "subject": "Mathematics",
+  "syllabus": "Digital SAT Math",
+  "license": "original",
+  "questions": [
+    {
+      "id": "SAT-MTH-0001",
+      "topic": "Linear Equations",
+      "difficulty": "easy",
+      "type": "mcq",
+      "question": "If 2x + 3 = 11, what is the value of x?",
+      "options": { "A": "3", "B": "4", "C": "5", "D": "7" },
+      "answer": "B",
+      "explanation": "2x = 11 − 3 = 8, so x = 4.",
+      "source": "original"
+    },
+    {
+      "id": "SAT-MTH-0002",
+      "topic": "Coordinate Geometry - Slope",
+      "difficulty": "medium",
+      "type": "mcq",
+      "question": "What is the slope of the line that passes through the points (1, 2) and (3, 6)?",
+      "options": { "A": "1", "B": "2", "C": "3", "D": "4" },
+      "answer": "B",
+      "explanation": "Slope = (y₂ − y₁) ÷ (x₂ − x₁) = (6 − 2) ÷ (3 − 1) = 4 ÷ 2 = 2.",
+      "source": "original"
+    },
+    {
+      "id": "SAT-MTH-0003",
+      "topic": "Functions",
+      "difficulty": "easy",
+      "type": "mcq",
+      "question": "If f(x) = x² − 1, what is f(3)?",
+      "options": { "A": "6", "B": "8", "C": "9", "D": "10" },
+      "answer": "B",
+      "explanation": "f(3) = 3² − 1 = 9 − 1 = 8.",
+      "source": "original"
+    },
+    {
+      "id": "SAT-MTH-0004",
+      "topic": "Geometry - Area",
+      "difficulty": "medium",
+      "type": "mcq",
+      "question": "A circle has radius 5. What is its area? (Use π = 3.14)",
+      "options": { "A": "31.4", "B": "78.5", "C": "15.7", "D": "25" },
+      "answer": "B",
+      "explanation": "Area = πr² = 3.14 × 5² = 3.14 × 25 = 78.5.",
+      "source": "original"
+    },
+    {
+      "id": "SAT-MTH-0005",
+      "topic": "Percentage",
+      "difficulty": "easy",
+      "type": "mcq",
+      "question": "What is 30% of 250?",
+      "options": { "A": "30", "B": "65", "C": "75", "D": "85" },
+      "answer": "C",
+      "explanation": "30% of 250 = 0.30 × 250 = 75.",
+      "source": "original"
+    },
+    {
+      "id": "SAT-MTH-0006",
+      "topic": "Direct Variation",
+      "difficulty": "medium",
+      "type": "mcq",
+      "question": "y varies directly as x. If y = 12 when x = 3, what is y when x = 7?",
+      "options": { "A": "21", "B": "24", "C": "28", "D": "35" },
+      "answer": "C",
+      "explanation": "y = kx, so k = 12 ÷ 3 = 4. When x = 7, y = 4 × 7 = 28.",
+      "source": "original"
+    }
+  ]
+}
