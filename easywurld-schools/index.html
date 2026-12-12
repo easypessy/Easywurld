@@ -1,0 +1,536 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Easywurld for Schools — Run your whole school from your phone | Founding Schools Open</title>
+<meta name="description" content="One simple software for Nigerian private schools: results, school fees, attendance and parent updates — plus WAEC, JAMB, NECO and scholarship exam practice. Join the first 50 founding schools — free, no payment today.">
+<meta property="og:title" content="Easywurld for Schools — Run your whole school from your phone">
+<meta property="og:description" content="Results, fees, attendance and parent updates in one simple software. Exam practice for WAEC, JAMB, NECO &amp; scholarships. Founding-school price locked for life — join free.">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="en_NG">
+<meta name="theme-color" content="#14305C">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<style>
+  :root{
+    --navy:#14305C; --navy-dark:#0E2244; --amber:#F5A623; --amber-soft:#FEF6E7;
+    --green:#16A34A; --red:#C2410C; --text:#1F2937; --muted:#4B5563;
+    --line:#E5E9F0; --bg:#F7F9FC; --white:#FFFFFF;
+  }
+  *{margin:0;padding:0;box-sizing:border-box;}
+  html{scroll-behavior:smooth;}
+  body{
+    font-family:-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;
+    color:var(--text); font-size:17px; line-height:1.55; background:var(--white);
+    -webkit-font-smoothing:antialiased;
+  }
+  .wrap{max-width:1080px; margin:0 auto; padding:0 20px;}
+  /* header */
+  .site-header{
+    position:sticky; top:0; z-index:50; background:rgba(14,34,68,.97);
+    color:#fff; backdrop-filter:saturate(140%) blur(6px);
+  }
+  .site-header .wrap{display:flex; align-items:center; justify-content:space-between; padding:12px 20px;}
+  .brand{display:flex; align-items:center; gap:12px; text-decoration:none; color:#fff;}
+  .logo{
+    width:40px; height:40px; background:var(--amber); border-radius:10px;
+    display:flex; align-items:center; justify-content:center;
+    font-size:22px; font-weight:800; color:var(--navy-dark);
+  }
+  .brand b{font-size:19px; letter-spacing:.2px;}
+  .brand small{display:block; font-size:11.5px; color:#B9C7DE; font-weight:500;}
+  .nav{display:flex; align-items:center; gap:22px;}
+  .nav a{color:#D7E1F1; text-decoration:none; font-size:14.5px; font-weight:600;}
+  .nav a:hover{color:#fff;}
+  .btn{
+    display:inline-block; border:none; cursor:pointer; text-decoration:none;
+    font-weight:800; border-radius:12px; text-align:center;
+  }
+  .btn-amber{background:var(--amber); color:var(--navy-dark); padding:12px 22px; font-size:15.5px;}
+  .btn-amber:hover{filter:brightness(1.06);}
+  .btn-navy{background:var(--navy); color:#fff; padding:14px 26px; font-size:16.5px;}
+  .btn-ghost{background:transparent; color:var(--navy); border:2px solid var(--navy); padding:12px 24px; font-size:16.5px;}
+  /* hero */
+  .hero{background:linear-gradient(180deg,#F7F9FC 0%,#FFFFFF 100%); padding:54px 0 34px;}
+  .hero .wrap{display:flex; gap:40px; align-items:center;}
+  .hero-copy{flex:1.15;}
+  .kicker{
+    display:inline-block; background:var(--amber-soft); color:#8A5A00; border:1.5px solid #F3D48F;
+    font-size:12.5px; font-weight:800; padding:5px 12px; border-radius:999px; letter-spacing:.6px; margin-bottom:16px;
+  }
+  .hero h1{font-size:clamp(28px,4.6vw,44px); line-height:1.12; color:var(--navy); font-weight:800;}
+  .hero h1 span{color:var(--red);}
+  .hero .sub{margin-top:16px; font-size:18px; color:var(--muted); max-width:560px;}
+  .quick{display:flex; flex-wrap:wrap; gap:10px 22px; margin:20px 0 26px; font-size:16px; font-weight:800; color:#7A4E00;}
+  .hero-cta{display:flex; flex-wrap:wrap; gap:14px;}
+  .hero-art{flex:.85;}
+  .hero-art svg{width:100%; height:auto; border-radius:18px; border:1.5px solid var(--line);}
+  /* sections */
+  section.block{padding:56px 0;}
+  .sec-title{
+    font-size:13px; font-weight:800; letter-spacing:1.6px; text-transform:uppercase;
+    color:var(--navy); display:flex; align-items:center; gap:14px; margin-bottom:26px;
+  }
+  .sec-title::after{content:""; flex:1; height:1.5px; background:var(--line);}
+  h2.big{font-size:clamp(24px,3.4vw,33px); line-height:1.2; color:var(--navy); font-weight:800;}
+  /* feature cards */
+  .cards{display:grid; grid-template-columns:repeat(3,1fr); gap:16px;}
+  .card{
+    border:1.5px solid var(--line); border-radius:16px; padding:22px 20px; background:#fff;
+    box-shadow:0 2px 10px rgba(20,48,92,.05);
+  }
+  .card .ic{font-size:26px;}
+  .card h3{font-size:17.5px; font-weight:800; color:var(--navy); margin:8px 0 6px;}
+  .card p{font-size:15px; color:var(--muted);}
+  /* exam prep */
+  .exam{background:linear-gradient(135deg,var(--navy-dark),var(--navy)); color:#fff;}
+  .exam h2.big{color:#fff;}
+  .exam .lead{color:#C7D4EA; font-size:17.5px; max-width:720px; margin-top:12px;}
+  .chips{display:flex; flex-wrap:wrap; gap:10px; margin:22px 0;}
+  .chip{
+    background:rgba(245,166,35,.15); border:1.5px solid var(--amber); color:var(--amber);
+    font-size:14.5px; font-weight:800; padding:8px 16px; border-radius:999px;
+  }
+  .exam ul.plain{list-style:none; margin:10px 0 24px;}
+  .exam ul.plain li{padding-left:30px; position:relative; margin-bottom:10px; color:#E4EBF6; font-size:16px;}
+  .exam ul.plain li::before{content:"✓"; position:absolute; left:2px; color:var(--amber); font-weight:800;}
+  .exam .note{font-size:13.5px; color:#9FB2CE;}
+  /* pricing */
+  .price-wrap{border:2px solid var(--navy); border-radius:18px; overflow:hidden; box-shadow:0 8px 28px rgba(20,48,92,.10);}
+  .price-head{
+    background:var(--navy); color:#fff; padding:18px 22px;
+    display:flex; flex-wrap:wrap; gap:12px; justify-content:space-between; align-items:center;
+  }
+  .price-head .t{font-size:20px; font-weight:800;}
+  .price-head .s{font-size:14px; color:#C7D4EA;}
+  .pill-amber{
+    background:var(--amber); color:var(--navy-dark); font-size:12px; font-weight:800;
+    padding:7px 14px; border-radius:999px; letter-spacing:.5px;
+  }
+  table{width:100%; border-collapse:collapse;}
+  th,td{padding:13px 12px; text-align:center; font-size:15.5px;}
+  thead th{background:var(--bg); color:var(--navy); font-size:14.5px; border-bottom:1.5px solid var(--line);}
+  thead th:first-child{text-align:left;}
+  tbody td:first-child{text-align:left; font-weight:700; color:var(--muted); font-size:13.5px;}
+  tbody tr{border-bottom:1px solid var(--line);}
+  tbody tr:last-child{border-bottom:none;}
+  .row-found td{background:var(--amber-soft); font-size:21px; font-weight:800; color:var(--navy-dark);}
+  .row-found td:first-child{font-size:13.5px; color:#8A5A00;}
+  .row-save td{color:var(--green); font-weight:800;}
+  .row-list td{color:var(--muted);}
+  .badge{
+    display:inline-block; background:var(--amber); color:var(--navy-dark); font-size:10.5px;
+    font-weight:800; padding:3px 9px; border-radius:8px; margin-left:8px; letter-spacing:.4px; vertical-align:middle;
+  }
+  .price-foot{display:flex; gap:28px; padding:20px 22px; flex-wrap:wrap;}
+  .perks{flex:1.1; min-width:280px;} .notes{flex:.9; min-width:240px;}
+  ul.check{list-style:none;}
+  ul.check li{padding-left:28px; position:relative; margin-bottom:8px; font-size:15.5px;}
+  ul.check li::before{content:"✓"; position:absolute; left:2px; color:var(--green); font-weight:800;}
+  .notes p{font-size:13.5px; color:var(--muted); margin-bottom:10px;}
+  .big-line{
+    margin-top:18px; background:var(--navy); color:#fff; border-radius:14px;
+    padding:16px 22px; font-size:18px; font-weight:800; text-align:center;
+  }
+  .big-line span{color:var(--amber);}
+  /* trust */
+  .trust{background:var(--bg); border-top:1.5px solid var(--line); border-bottom:1.5px solid var(--line); padding:22px 0;}
+  .trust .wrap{display:flex; flex-wrap:wrap; justify-content:center; gap:12px 34px; font-size:14.5px; color:var(--muted);}
+  .trust b{color:var(--navy);}
+  /* steps */
+  .steps{display:grid; grid-template-columns:repeat(3,1fr); gap:20px;}
+  .step{display:flex; gap:14px; align-items:flex-start;}
+  .step .n{
+    width:38px; height:38px; border-radius:50%; background:var(--amber); color:var(--navy-dark);
+    font-weight:800; font-size:18px; display:flex; align-items:center; justify-content:center; flex-shrink:0;
+  }
+  .step h3{font-size:17px; font-weight:800; color:var(--navy);}
+  .step p{font-size:14.5px; color:var(--muted); margin-top:4px;}
+  /* faq */
+  .faq{max-width:780px;}
+  details{border:1.5px solid var(--line); border-radius:14px; margin-bottom:12px; background:#fff;}
+  summary{
+    cursor:pointer; font-weight:800; color:var(--navy); font-size:16.5px;
+    padding:17px 20px; list-style:none; position:relative;
+  }
+  summary::-webkit-details-marker{display:none;}
+  summary::after{content:"+"; position:absolute; right:20px; font-size:22px; color:var(--amber); font-weight:800;}
+  details[open] summary::after{content:"–";}
+  details .ans{padding:0 20px 18px; color:var(--muted); font-size:15.5px;}
+  /* join */
+  .join{background:linear-gradient(135deg,var(--navy-dark),var(--navy)); color:#fff;}
+  .join h2.big{color:#fff;}
+  .join .lead{color:#C7D4EA; font-size:17px; margin:12px 0 26px;}
+  .join-grid{display:flex; gap:30px; flex-wrap:wrap;}
+  form{flex:1.1; min-width:300px; background:#fff; border-radius:18px; padding:26px; color:var(--text);}
+  .field{margin-bottom:15px;}
+  label{display:block; font-size:13.5px; font-weight:800; color:var(--navy); margin-bottom:6px;}
+  input,select{
+    width:100%; padding:12px 14px; border:1.5px solid var(--line); border-radius:10px;
+    font-size:15.5px; font-family:inherit; background:#fff; color:var(--text);
+  }
+  input:focus,select:focus{outline:2.5px solid var(--amber); border-color:var(--amber);}
+  .row2{display:flex; gap:12px;} .row2 .field{flex:1;}
+  .form-note{font-size:12.5px; color:var(--muted); margin-top:10px;}
+  .success{
+    display:none; background:#EAFBF1; border:1.5px solid var(--green); color:#14532D;
+    border-radius:12px; padding:14px 16px; font-size:15px; margin-top:14px;
+  }
+  .talk{flex:.9; min-width:260px;}
+  .talk .box{
+    background:rgba(255,255,255,.08); border:1.5px solid rgba(245,166,35,.5);
+    border-radius:18px; padding:26px;
+  }
+  .talk .box h3{font-size:20px; font-weight:800; margin-bottom:10px;}
+  .talk .box p{color:#C7D4EA; font-size:15.5px; margin-bottom:16px;}
+  .talk .box a.big-phone{
+    display:block; color:var(--amber); font-size:22px; font-weight:800;
+    text-decoration:none; margin:10px 0;
+  }
+  /* footer */
+  footer{background:var(--navy-dark); color:#9AA7BA; padding:26px 0; font-size:13px;}
+  footer .wrap{display:flex; flex-wrap:wrap; gap:10px 26px; justify-content:space-between;}
+  footer a{color:#C7D4EA; text-decoration:none;}
+  /* responsive */
+  @media (max-width:900px){
+    .hero .wrap{flex-direction:column;}
+    .cards{grid-template-columns:1fr 1fr;}
+    .steps{grid-template-columns:1fr;}
+    .nav a.hide-sm{display:none;}
+  }
+  @media (max-width:560px){
+    .cards{grid-template-columns:1fr;}
+    th,td{padding:10px 6px; font-size:13px;}
+    .row-found td{font-size:17px;}
+    .row2{flex-direction:column; gap:0;}
+  }
+</style>
+</head>
+<body>
+
+<header class="site-header">
+  <div class="wrap">
+    <a class="brand" href="#">
+      <div class="logo">E</div>
+      <div><b>Easywurld for Schools</b><small>Run your whole school from your phone</small></div>
+    </a>
+    <nav class="nav">
+      <a class="hide-sm" href="#what">What it does</a>
+      <a class="hide-sm" href="#examprep">Exam Prep</a>
+      <a class="hide-sm" href="#pricing">Pricing</a>
+      <a class="hide-sm" href="#faq">FAQ</a>
+      <a class="btn btn-amber" href="#join" style="padding:10px 18px; font-size:14.5px;">Join — it's free</a>
+    </nav>
+  </div>
+</header>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="wrap">
+    <div class="hero-copy">
+      <div class="kicker">FOR SCHOOL OWNERS &amp; PROPRIETORS — NIGERIA</div>
+      <h1>Run your whole school <span>from your phone</span> — no stress, no paper, no guesswork.</h1>
+      <p class="sub">Easywurld keeps your students&rsquo; records, exam results, school fees, attendance and parent updates in <b>one simple place</b>. Your teachers can learn it in one short training session.</p>
+      <div class="quick">
+        <span>✅ Report cards in minutes</span>
+        <span>✅ Every naira of fees tracked</span>
+        <span>✅ Parents updated on WhatsApp</span>
+      </div>
+      <div class="hero-cta">
+        <a class="btn btn-navy" href="#join">Join the first 50 schools — free</a>
+        <a class="btn btn-ghost" href="#pricing">See what it costs</a>
+      </div>
+    </div>
+    <div class="hero-art">
+      <svg viewBox="0 0 420 300" role="img" aria-label="Illustration of a school with charts, checklist and phone">
+        <rect width="420" height="300" fill="#F7F9FC"/>
+        <rect x="30" y="55" width="105" height="82" rx="10" fill="#fff" stroke="#14305C" stroke-width="4"/>
+        <rect x="46" y="102" width="15" height="24" fill="#F5A623"/>
+        <rect x="69" y="86" width="15" height="40" fill="#14305C"/>
+        <rect x="92" y="70" width="15" height="56" fill="#F5A623"/>
+        <rect x="300" y="50" width="95" height="92" rx="10" fill="#fff" stroke="#14305C" stroke-width="4"/>
+        <rect x="313" y="65" width="12" height="12" rx="3" fill="none" stroke="#16A34A" stroke-width="3"/>
+        <path d="M315 71 l3 3 l5 -6" stroke="#16A34A" stroke-width="2.5" fill="none"/>
+        <rect x="333" y="68" width="48" height="6" rx="3" fill="#14305C" opacity=".55"/>
+        <rect x="313" y="92" width="12" height="12" rx="3" fill="none" stroke="#16A34A" stroke-width="3"/>
+        <path d="M315 98 l3 3 l5 -6" stroke="#16A34A" stroke-width="2.5" fill="none"/>
+        <rect x="333" y="95" width="48" height="6" rx="3" fill="#14305C" opacity=".55"/>
+        <rect x="313" y="119" width="12" height="12" rx="3" fill="none" stroke="#16A34A" stroke-width="3"/>
+        <path d="M315 125 l3 3 l5 -6" stroke="#16A34A" stroke-width="2.5" fill="none"/>
+        <rect x="333" y="122" width="48" height="6" rx="3" fill="#14305C" opacity=".55"/>
+        <rect x="148" y="122" width="134" height="108" fill="#fff" stroke="#14305C" stroke-width="4"/>
+        <path d="M142 122 L215 68 L288 122 Z" fill="#F5A623" stroke="#14305C" stroke-width="4"/>
+        <line x1="215" y1="68" x2="215" y2="36" stroke="#14305C" stroke-width="4"/>
+        <path d="M215 36 L247 46 L215 57 Z" fill="#F5A623"/>
+        <rect x="185" y="176" width="28" height="54" fill="#14305C"/>
+        <rect x="163" y="142" width="22" height="22" fill="#F5A623" stroke="#14305C" stroke-width="3"/>
+        <rect x="245" y="142" width="22" height="22" fill="#F5A623" stroke="#14305C" stroke-width="3"/>
+        <rect x="330" y="170" width="62" height="108" rx="12" fill="#14305C"/>
+        <rect x="338" y="183" width="46" height="82" rx="5" fill="#fff"/>
+        <rect x="345" y="192" width="32" height="5" rx="2.5" fill="#14305C"/>
+        <rect x="345" y="204" width="32" height="5" rx="2.5" fill="#F5A623"/>
+        <rect x="345" y="216" width="32" height="5" rx="2.5" fill="#14305C"/>
+        <rect x="345" y="228" width="32" height="5" rx="2.5" fill="#F5A623"/>
+        <rect x="345" y="240" width="32" height="5" rx="2.5" fill="#14305C" opacity=".5"/>
+        <line x1="30" y1="231" x2="305" y2="231" stroke="#14305C" stroke-width="4"/>
+        <circle cx="80" cy="258" r="7" fill="#F5A623"/>
+        <circle cx="105" cy="258" r="7" fill="#14305C" opacity=".35"/>
+        <circle cx="130" cy="258" r="7" fill="#14305C" opacity=".2"/>
+      </svg>
+    </div>
+  </div>
+</section>
+
+<!-- WHAT IT DOES -->
+<section class="block" id="what">
+  <div class="wrap">
+    <div class="sec-title">What Easywurld does for your school</div>
+    <div class="cards">
+      <div class="card"><div class="ic">🎓</div><h3>Report cards in minutes — not weeks</h3><p>Enter CA and exam scores once. Totals, positions and neat printed report cards are ready instantly.</p></div>
+      <div class="card"><div class="ic">💳</div><h3>School fees made simple</h3><p>Parents pay online (card or transfer). You see every payment, every balance and every receipt — no more &ldquo;I already paid&rdquo;.</p></div>
+      <div class="card"><div class="ic">📱</div><h3>Parents stay updated — on WhatsApp</h3><p>Results, fees and attendance sent straight to parents. Fewer calls to the school office.</p></div>
+      <div class="card"><div class="ic">✅</div><h3>Attendance in seconds</h3><p>Tap the register each morning. Every child&rsquo;s term record is kept for you.</p></div>
+      <div class="card"><div class="ic">📚</div><h3>All your students in one place</h3><p>One clean record for every child, from admission to graduation. Find anyone in seconds.</p></div>
+      <div class="card"><div class="ic">📊</div><h3>See your whole school at a glance</h3><p>Students, fees and performance on one simple screen — on your phone or computer.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- EXAM PREP -->
+<section class="block exam" id="examprep">
+  <div class="wrap">
+    <div class="sec-title" style="color:var(--amber);">New — Exam Prep</div>
+    <h2 class="big">Exam practice your students will actually use.</h2>
+    <p class="lead">Easywurld is building a big bank of practice questions — with instant answers and simple explanations — for the exams that matter:</p>
+    <div class="chips">
+      <span class="chip">WAEC</span><span class="chip">JAMB (UTME)</span><span class="chip">NECO</span>
+      <span class="chip">SAT</span><span class="chip">IGCSE</span><span class="chip">Scholarship aptitude tests</span>
+    </div>
+    <ul class="plain">
+      <li>Students practise by subject and topic, on phone or computer</li>
+      <li>Mock exams that feel like the real CBT (computer-based test)</li>
+      <li>Instant scores, answers and explanations after every session</li>
+      <li>Teachers can also use the same questions to set school tests</li>
+    </ul>
+    <a class="btn btn-amber" href="#join">Founding schools get first access — join free</a>
+    <p class="note" style="margin-top:14px;">Exam Prep will be a paid add-on after launch. Schools that join the first 50 get first access and special founding pricing.</p>
+  </div>
+</section>
+
+<!-- PRICING -->
+<section class="block" id="pricing">
+  <div class="wrap">
+    <div class="sec-title">What it costs — plain and simple</div>
+    <div class="price-wrap">
+      <div class="price-head">
+        <div>
+          <div class="t">Pay per term. No contract. Stop anytime.</div>
+          <div class="s">Prices in Naira — per school, per term</div>
+        </div>
+        <div class="pill-amber">FIRST 50 SCHOOLS ONLY</div>
+      </div>
+      <table>
+        <thead>
+          <tr>
+            <th></th>
+            <th>Small school<br><span style="font-weight:500;color:#4B5563;">up to 150 students</span></th>
+            <th>Medium school<br><span style="font-weight:500;color:#4B5563;">up to 400 students</span></th>
+            <th>Large school<br><span style="font-weight:500;color:#4B5563;">up to 800 students</span></th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr class="row-found">
+            <td>You pay per term (first 50 schools) <span class="badge">YOUR PRICE NEVER CHANGES</span></td>
+            <td>₦25,000</td><td>₦50,000</td><td>₦85,000</td>
+          </tr>
+          <tr>
+            <td>That&rsquo;s about, per student</td>
+            <td>from ₦167</td><td>from ₦125</td><td>from ₦106</td>
+          </tr>
+          <tr class="row-list">
+            <td>What others pay after launch</td>
+            <td>₦75,000</td><td>₦150,000</td><td>₦250,000</td>
+          </tr>
+          <tr class="row-save">
+            <td>You save</td><td>67%</td><td>67%</td><td>66%</td>
+          </tr>
+        </tbody>
+      </table>
+      <div class="price-foot">
+        <div class="perks">
+          <h3 style="font-size:16.5px;color:var(--navy);margin-bottom:12px;">Every one of the first 50 schools also gets:</h3>
+          <ul class="check">
+            <li>We set up the software for you — <b>free</b></li>
+            <li>We move your existing students, fees &amp; results into it — <b>free</b></li>
+            <li>We train your teachers — <b>free</b></li>
+            <li>A direct WhatsApp line for help</li>
+            <li>First access to Exam Prep (WAEC, JAMB, NECO &amp; more)</li>
+          </ul>
+        </div>
+        <div class="notes">
+          <p><b>Less than an exercise book.</b> From about ₦167 per student per term.</p>
+          <p><b>Bigger than 800 students or more than one campus?</b> Let&rsquo;s talk — we&rsquo;ll make you a special offer.</p>
+          <p>Extra WhatsApp/SMS messages are paid for separately. The special price covers the software itself — and it never changes while you stay with us.</p>
+        </div>
+      </div>
+    </div>
+    <div class="big-line">Only the <span>first 50 schools</span> get this price. Joining is <span>free</span> — no payment today.</div>
+  </div>
+</section>
+
+<!-- TRUST -->
+<div class="trust">
+  <div class="wrap">
+    <span><b>Your school&rsquo;s records are private and secure</b> — protected by Nigerian law (NDPA)</span>
+    <span><b>Each school sees only its own data</b> — never another school&rsquo;s</span>
+    <span><b>Works on phone &amp; computer</b> — light on data</span>
+  </div>
+</div>
+
+<!-- STEPS -->
+<section class="block">
+  <div class="wrap">
+    <div class="sec-title">Starting is easy</div>
+    <div class="steps">
+      <div class="step"><div class="n">1</div><div><h3>Join the list — free</h3><p>Fill the short form below or send us a WhatsApp message. It takes 1 minute.</p></div></div>
+      <div class="step"><div class="n">2</div><div><h3>We set everything up</h3><p>We load your school&rsquo;s records and train your staff — before your next term.</p></div></div>
+      <div class="step"><div class="n">3</div><div><h3>Start the term calmly</h3><p>Report cards, fees and parents sorted from day one.</p></div></div>
+    </div>
+  </div>
+</section>
+
+<!-- FAQ -->
+<section class="block" id="faq" style="background:var(--bg);">
+  <div class="wrap">
+    <div class="sec-title">Questions school owners ask us</div>
+    <div class="faq">
+      <details>
+        <summary>Is it really free to join the waitlist?</summary>
+        <div class="ans">Yes. No payment, no card, no commitment. We only take your name, school name and phone number so we can contact you when setup opens for your school.</div>
+      </details>
+      <details>
+        <summary>When would my school start using it?</summary>
+        <div class="ans">We set up founding schools in small groups, before the term they choose. Join the list early and we will schedule your setup and free training first.</div>
+      </details>
+      <details>
+        <summary>Is my school&rsquo;s information safe?</summary>
+        <div class="ans">Yes. Each school&rsquo;s records are strictly private to that school — no other school can ever see them. We follow Nigerian data-protection law (NDPA) and use the same security level as banks and payment apps.</div>
+      </details>
+      <details>
+        <summary>My school has more than 800 students — or more than one campus.</summary>
+        <div class="ans">No problem. We make special offers for large schools and school groups. Join the list and select &ldquo;600 or more&rdquo; — we will call you to discuss.</div>
+      </details>
+      <details>
+        <summary>Do we need computers or special internet?</summary>
+        <div class="ans">No. Easywurld works on the phones and computers you already have, and it is very light on data. Teachers can use it on a normal smartphone.</div>
+      </details>
+    </div>
+  </div>
+</section>
+
+<!-- JOIN -->
+<section class="block join" id="join">
+  <div class="wrap">
+    <h2 class="big">Be one of the first 50 schools — free to join, no payment today.</h2>
+    <p class="lead">Fill this short form. It opens WhatsApp with your details ready to send to us — that&rsquo;s all.</p>
+    <div class="join-grid">
+      <form id="waitlistForm">
+        <div class="field">
+          <label for="school">School name *</label>
+          <input id="school" name="school" type="text" required placeholder="e.g. Bright Star Academy">
+        </div>
+        <div class="row2">
+          <div class="field">
+            <label for="name">Your name *</label>
+            <input id="name" name="name" type="text" required placeholder="e.g. Mrs. Adeyemi">
+          </div>
+          <div class="field">
+            <label for="phone">Your WhatsApp number *</label>
+            <input id="phone" name="phone" type="tel" required placeholder="e.g. 0803 000 0000">
+          </div>
+        </div>
+        <div class="field">
+          <label for="email">Email (optional)</label>
+          <input id="email" name="email" type="email" placeholder="e.g. school@example.com">
+        </div>
+        <div class="row2">
+          <div class="field">
+            <label for="students">Number of students</label>
+            <select id="students" name="students">
+              <option>Under 100</option>
+              <option selected>100 – 300</option>
+              <option>300 – 600</option>
+              <option>600 or more</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="headache">Your biggest headache</label>
+            <select id="headache" name="headache">
+              <option>Report cards &amp; results</option>
+              <option>School fees &amp; records</option>
+              <option>Keeping parents updated</option>
+              <option>Everything is scattered</option>
+            </select>
+          </div>
+        </div>
+        <button class="btn btn-navy" type="submit" style="width:100%;">Send my details on WhatsApp — it&rsquo;s free</button>
+        <p class="form-note">By joining, you agree we may contact you about Easywurld for Schools on WhatsApp, phone or email. We never share your details.</p>
+        <div class="success" id="successMsg">
+          <b>Your details are ready!</b> WhatsApp should have opened with your message — just press <b>Send</b>. If nothing opened, WhatsApp us directly on <b>+234 905 069 0837</b>.
+        </div>
+      </form>
+      <div class="talk">
+        <div class="box">
+          <h3>Prefer to talk?</h3>
+          <p>Speak with a real person. We&rsquo;ll answer your questions and show you how it works — over a quick call or WhatsApp chat.</p>
+          <a class="big-phone" href="https://wa.me/2349050690837" target="_blank" rel="noopener">💬 WhatsApp: +234 905 069 0837</a>
+          <a class="big-phone" href="tel:+2349050690837">📞 Call: +234 905 069 0837</a>
+          <p style="margin-top:12px;">Free demo every Thursday — see it live in 15 minutes.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <div>© <span id="year">2026</span> Easywurld Digital Agency — Simplify. Optimize. Grow.</div>
+    <div>
+      <a href="https://wa.me/2349050690837" target="_blank" rel="noopener">WhatsApp +234 905 069 0837</a>
+      &nbsp;·&nbsp; <a href="mailto:hello@easywurld.com">hello@easywurld.com</a>
+    </div>
+  </div>
+</footer>
+
+<script>
+  document.getElementById('year').textContent = new Date().getFullYear();
+  document.getElementById('waitlistForm').addEventListener('submit', function (e) {
+    e.preventDefault();
+    var school = document.getElementById('school').value.trim();
+    var name = document.getElementById('name').value.trim();
+    var phone = document.getElementById('phone').value.trim();
+    var email = document.getElementById('email').value.trim();
+    var students = document.getElementById('students').value;
+    var headache = document.getElementById('headache').value;
+    if (!school || !name || !phone) {
+      alert('Please fill in your school name, your name and your WhatsApp number.');
+      return;
+    }
+    var lines = [
+      'NEW WAITLIST SCHOOL — Easywurld for Schools',
+      'School: ' + school,
+      'Name: ' + name,
+      'WhatsApp/Phone: ' + phone
+    ];
+    if (email) { lines.push('Email: ' + email); }
+    lines.push('Number of students: ' + students);
+    lines.push('Biggest headache: ' + headache);
+    lines.push('(Sent from the Easywurld waitlist page)');
+    var url = 'https://wa.me/2349050690837?text=' + encodeURIComponent(lines.join('\n'));
+    window.open(url, '_blank', 'noopener');
+    document.getElementById('successMsg').style.display = 'block';
+  });
+</script>
+
+</body>
+</html>
